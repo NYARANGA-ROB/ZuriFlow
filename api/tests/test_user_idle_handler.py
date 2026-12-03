@@ -42,7 +42,10 @@ from pipecat.turns.user_stop import ExternalUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.utils.time import time_now_iso8601
 
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow_graph import WorkflowGraph
 from pipecat.tests import MockLLMService, MockTTSService
@@ -273,6 +276,7 @@ class TestUserIdleHandler:
                 async def initialize_engine():
                     await asyncio.sleep(0.01)
                     await engine.initialize()
+                    await wait_for_pipeline_worker_started(task)
                     await engine.set_node(engine.workflow.start_node_id)
                     await engine.llm.queue_frame(LLMContextFrame(engine.context))
 

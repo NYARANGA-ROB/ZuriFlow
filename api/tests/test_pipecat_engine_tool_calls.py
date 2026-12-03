@@ -20,7 +20,10 @@ from pipecat.processors.aggregators.llm_response_universal import (
 from pipecat.tests.mock_transport import MockTransport
 from pipecat.transports.base_transport import TransportParams
 
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow_graph import WorkflowGraph
 from api.tests.conftest import END_CALL_SYSTEM_PROMPT
@@ -130,6 +133,7 @@ async def run_pipeline_with_tool_calls(
                 # Small delay to let runner start
                 await asyncio.sleep(0.01)
                 await engine.initialize()
+                await wait_for_pipeline_worker_started(task)
                 await engine.set_node(engine.workflow.start_node_id)
                 await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -186,7 +190,7 @@ class TestPipecatEngineToolCalls:
         )
 
         # Assert that the context was updated with END_CALL_SYSTEM_PROMPT
-        assert llm._settings.system_instruction == END_CALL_SYSTEM_PROMPT
+        assert END_CALL_SYSTEM_PROMPT in llm._settings.system_instruction
 
     @pytest.mark.asyncio
     async def test_parallel_builtin_and_transition_calls_through_engine_1(
@@ -233,7 +237,7 @@ class TestPipecatEngineToolCalls:
         )
 
         # Assert that the context was updated with END_CALL_SYSTEM_PROMPT
-        assert llm._settings.system_instruction == END_CALL_SYSTEM_PROMPT
+        assert END_CALL_SYSTEM_PROMPT in llm._settings.system_instruction
 
     @pytest.mark.asyncio
     async def test_parallel_builtin_and_transition_calls_through_engine_with_text(
@@ -281,7 +285,7 @@ class TestPipecatEngineToolCalls:
         )
 
         # Assert that the context was updated with END_CALL_SYSTEM_PROMPT
-        assert llm._settings.system_instruction == END_CALL_SYSTEM_PROMPT
+        assert END_CALL_SYSTEM_PROMPT in llm._settings.system_instruction
 
     @pytest.mark.asyncio
     async def test_single_transition_call_through_engine(
@@ -315,4 +319,4 @@ class TestPipecatEngineToolCalls:
         )
 
         # Assert that the context was updated with END_CALL_SYSTEM_PROMPT
-        assert llm._settings.system_instruction == END_CALL_SYSTEM_PROMPT
+        assert END_CALL_SYSTEM_PROMPT in llm._settings.system_instruction

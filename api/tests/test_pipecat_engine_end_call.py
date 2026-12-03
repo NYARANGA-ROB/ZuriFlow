@@ -41,7 +41,10 @@ from pipecat.turns.user_mute import (
 from pipecat.utils.enums import EndTaskReason
 
 from api.enums import ToolCategory
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.dto import (
     EdgeDataDTO,
     EndCallNodeData,
@@ -286,6 +289,7 @@ class TestEndCallViaNodeTransition:
                     async def initialize_engine():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -389,6 +393,7 @@ class TestEndCallViaNodeTransition:
                     async def initialize_engine():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -487,6 +492,7 @@ class TestEndCallViaCustomTool:
                     async def initialize_engine():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -578,6 +584,7 @@ class TestEndCallViaCustomTool:
                     async def initialize_engine():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -655,6 +662,7 @@ class TestEndCallViaClientDisconnect:
                     async def initialize_and_disconnect():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -745,6 +753,7 @@ class TestEndCallRaceConditions:
                     async def initialize_and_race():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -857,6 +866,7 @@ class TestEndCallRaceConditions:
                         nonlocal disconnect_called
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -950,6 +960,7 @@ class TestEndCallExtractionBehavior:
                     async def initialize_and_end():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 
@@ -1075,6 +1086,7 @@ class TestEndCallExtractionBehavior:
                     async def initialize_and_end():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))
 

@@ -10,9 +10,19 @@ This module provides unified access to various AI services through a single
 Dograh API endpoint, abstracting away provider-specific implementations.
 """
 
-from pipecat.services.dograh.llm import DograhLLMService
-from pipecat.services.dograh.stt import DograhSTTService, DograhSTTSettings
-from pipecat.services.dograh.tts import DograhTTSService, DograhTTSSettings
+from pipecat.services.dograh.llm import DograhLLMService, ZuriFlowLLMService
+from pipecat.services.dograh.stt import (
+    DograhSTTService,
+    DograhSTTSettings,
+    ZuriFlowSTTService,
+    ZuriFlowSTTSettings,
+)
+from pipecat.services.dograh.tts import (
+    DograhTTSService,
+    DograhTTSSettings,
+    ZuriFlowTTSService,
+    ZuriFlowTTSSettings,
+)
 
 __all__ = [
     "DograhLLMService",
@@ -20,4 +30,9 @@ __all__ = [
     "DograhSTTSettings",
     "DograhTTSService",
     "DograhTTSSettings",
+    "ZuriFlowLLMService",
+    "ZuriFlowSTTService",
+    "ZuriFlowSTTSettings",
+    "ZuriFlowTTSService",
+    "ZuriFlowTTSSettings",
 ]

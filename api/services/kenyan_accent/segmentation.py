@@ -117,7 +117,18 @@ class SpeechSegmenter:
         if not energies:
             return []
 
-        threshold = max(np.percentile(energies, 60), 0.01)
+        energy_arr = np.asarray(energies, dtype=np.float64)
+        peak = float(np.max(energy_arr))
+        if peak < 0.01:
+            return []
+        floor = float(np.percentile(energy_arr, 10))
+        # A steady tone sits near the floor, so a high percentile cuts it into
+        # fragments shorter than the minimum speech duration. Use the floor
+        # only when the clip actually has a quieter background.
+        if peak <= floor * 1.8:
+            threshold = max(peak * 0.5, 0.01)
+        else:
+            threshold = max(floor * 1.8, 0.01)
         segments: list[SpeechSegment] = []
         in_speech = False
         start = 0

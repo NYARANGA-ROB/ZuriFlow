@@ -157,3 +157,7 @@ class DograhLLMService(OpenAILLMService):
 
             # Re-raise the exception for normal error handling
             raise
+
+
+# Product name used by the ZuriFlow API. The Pipecat module path stays `dograh`.
+ZuriFlowLLMService = DograhLLMService

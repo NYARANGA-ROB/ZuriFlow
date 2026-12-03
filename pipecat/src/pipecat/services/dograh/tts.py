@@ -583,3 +583,8 @@ class DograhTTSService(WebsocketTTSService):
         """
         await super().cancel(frame)
         await self._disconnect()
+
+
+# Product name used by the ZuriFlow API. The Pipecat module path stays `dograh`.
+ZuriFlowTTSService = DograhTTSService
+ZuriFlowTTSSettings = DograhTTSSettings

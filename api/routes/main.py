@@ -30,6 +30,7 @@ from api.routes.campaign import router as campaign_router
 from api.routes.credentials import router as credentials_router
 from api.routes.folder import router as folder_router
 from api.routes.kenya import router as kenya_router
+from api.routes.mpesa import router as mpesa_router
 from api.constants import KENYAN_ACCENT_ENABLED
 from api.routes.kenyan_voice_personality import router as kenyan_voice_personality_router
 from api.routes.kenyan_conversation import router as kenyan_conversation_router

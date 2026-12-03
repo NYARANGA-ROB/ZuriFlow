@@ -29,7 +29,10 @@ from pipecat.processors.aggregators.llm_response_universal import (
 from pipecat.tests.mock_transport import MockTransport
 from pipecat.transports.base_transport import TransportParams
 
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.workflow_graph import WorkflowGraph
 from api.tests.conftest import (
@@ -138,6 +141,9 @@ async def run_pipeline_and_capture_context(
             async def initialize_engine():
                 await asyncio.sleep(0.01)
                 await engine.initialize()
+                # StartFrame resets processor queues. Queue the opening context
+                # only after that frame has reached the end of the pipeline.
+                await wait_for_pipeline_worker_started(task)
                 await engine.set_node(engine.workflow.start_node_id)
                 await engine.llm.queue_frame(LLMContextFrame(engine.context))
 

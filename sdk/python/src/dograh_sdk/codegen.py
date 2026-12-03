@@ -273,10 +273,14 @@ def generate_all(specs: list[dict[str, Any]], out_dir: Path) -> None:
     for spec in specs:
         module_name = _module_name_for(spec["name"])
         source = _FILE_HEADER + "\n\n" + _render_spec_class(spec) + "\n"
-        (out_dir / f"{module_name}.py").write_text(source)
+        (out_dir / f"{module_name}.py").write_text(
+            source, encoding="utf-8", newline="\n"
+        )
 
     (out_dir / "__init__.py").write_text(
-        _render_init_module([s["name"] for s in specs])
+        _render_init_module([s["name"] for s in specs]),
+        encoding="utf-8",
+        newline="\n",
     )
 
 

@@ -482,3 +482,8 @@ class DograhSTTService(STTService, WebsocketService):
             # Send audio as binary frame
             await self._websocket.send(audio)
         yield None
+
+
+# Product name used by the ZuriFlow API. The Pipecat module path stays `dograh`.
+ZuriFlowSTTService = DograhSTTService
+ZuriFlowSTTSettings = DograhSTTSettings

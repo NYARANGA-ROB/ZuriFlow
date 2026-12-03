@@ -49,7 +49,10 @@ from pipecat.turns.user_mute import (
 )
 from pipecat.utils.enums import EndTaskReason
 
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.services.workflow.pipecat_engine_variable_extractor import (
     VariableExtractionManager,
@@ -226,6 +229,7 @@ class TestTTSPauseWithAudioWriteFailure:
                     async def initialize_and_end_call():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
 
                         # Start LLM generation - this will trigger TTS
@@ -345,6 +349,7 @@ class TestTTSPauseWithAudioWriteFailure:
                     async def initialize_and_observe():
                         await asyncio.sleep(0.01)
                         await engine.initialize()
+                        await wait_for_pipeline_worker_started(task)
                         await engine.set_node(engine.workflow.start_node_id)
 
                         await engine.llm.queue_frame(LLMContextFrame(engine.context))

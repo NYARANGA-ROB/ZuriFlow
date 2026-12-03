@@ -271,6 +271,7 @@ async def test_post_tool_mcp_returns_200(test_client_factory, db_session):
         "mcp_route_test_org", user.id
     )
     await db_session.update_user_selected_organization(user.id, org.id)
+    await db_session.ensure_organization_member(org.id, user.id)
     # Reload the user so selected_organization_id is populated on the object.
     user = await db_session.get_user_by_id(user.id)
 
@@ -312,6 +313,7 @@ async def test_post_tool_mcp_invalid_url_returns_422(test_client_factory, db_ses
         "mcp_route_test_org_422", user.id
     )
     await db_session.update_user_selected_organization(user.id, org.id)
+    await db_session.ensure_organization_member(org.id, user.id)
     user = await db_session.get_user_by_id(user.id)
 
     async with test_client_factory(user) as client:

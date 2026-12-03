@@ -271,13 +271,15 @@ class TestDispatcherThreadsTelephonyConfig:
                 AsyncMock(return_value=("https://example.com", None)),
             ),
             patch(
-                "api.services.telephony.failover.initiate_call_with_failover",
+                "api.services.telephony.start_call.execute_start_call",
                 AsyncMock(
-                    return_value=(
-                        provider,
-                        SimpleNamespace(call_id="call-1", provider_metadata={}),
-                        config_id,
-                        [],
+                    return_value=SimpleNamespace(
+                        provider=provider,
+                        initiation_result=SimpleNamespace(
+                            call_id="call-1", provider_metadata={}
+                        ),
+                        call=SimpleNamespace(telephony_configuration_id=config_id),
+                        attempt_log=[],
                     )
                 ),
             ),

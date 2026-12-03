@@ -30,7 +30,10 @@ from pipecat.tests.mock_transport import MockTransport
 from pipecat.transports.base_transport import TransportParams
 
 from api.services.pipecat.recording_audio_cache import RecordingAudio
-from api.services.pipecat.worker_runner import run_pipeline_worker
+from api.services.pipecat.worker_runner import (
+    run_pipeline_worker,
+    wait_for_pipeline_worker_started,
+)
 from api.services.workflow.dto import (
     EdgeDataDTO,
     EndCallNodeData,
@@ -254,6 +257,7 @@ async def run_pipeline_and_capture_frames(
         async def initialize():
             await asyncio.sleep(0.01)
             await engine.initialize()
+            await wait_for_pipeline_worker_started(task)
             await engine.set_node(engine.workflow.start_node_id)
             await engine.llm.queue_frame(LLMContextFrame(engine.context))
 

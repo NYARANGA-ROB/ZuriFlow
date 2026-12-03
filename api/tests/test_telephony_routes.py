@@ -35,6 +35,7 @@ def _provider():
         validate_config=Mock(return_value=True),
         initiate_call=AsyncMock(
             return_value=SimpleNamespace(
+                call_id="call-123",
                 caller_number="+15550001111",
                 provider_metadata={"call_id": "call-123"},
             )
@@ -46,6 +47,7 @@ def _failover_return(provider, *, config_id: int = 55):
     return (
         provider,
         SimpleNamespace(
+            call_id="call-123",
             caller_number="+15550001111",
             provider_metadata={"call_id": "call-123"},
         ),
@@ -82,6 +84,10 @@ def test_initiate_call_executes_as_workflow_owner_for_shared_org_workflow():
         patch(
             "api.services.telephony.failover.initiate_call_with_failover",
             new=failover_mock,
+        ),
+        patch(
+            "api.services.telephony.start_call._customer_already_on_line",
+            new=AsyncMock(return_value=False),
         ),
         patch(
             "api.routes.telephony.get_backend_endpoints",
@@ -158,6 +164,10 @@ def test_initiate_call_uses_organization_preference_phone_number():
         patch(
             "api.services.telephony.failover.initiate_call_with_failover",
             new=failover_mock,
+        ),
+        patch(
+            "api.services.telephony.start_call._customer_already_on_line",
+            new=AsyncMock(return_value=False),
         ),
         patch(
             "api.routes.telephony.get_backend_endpoints",

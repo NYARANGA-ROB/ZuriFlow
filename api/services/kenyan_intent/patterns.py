@@ -141,6 +141,7 @@ INTENT_PATTERNS: dict[BusinessIntent, tuple[IntentPattern, ...]] = {
         IntentPattern("escalate", 0.91, "en"),
     ),
     BusinessIntent.SUPPORT: (
+        IntentPattern("help with my account", 0.95, "en"),
         IntentPattern("help", 0.84, "en"),
         IntentPattern("support", 0.88, "en"),
         IntentPattern("problem", 0.82, "en"),
