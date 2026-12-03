@@ -310,6 +310,22 @@ async def run_pipeline_smallwebrtc(
     )
 
 
+async def _release_call_financial_sessions(workflow_run_id: int) -> None:
+    """Drop debt and M-Pesa sessions that hold phone numbers and balances."""
+    try:
+        from api.services.debt_collection.engine import get_debt_collection_engine
+
+        await get_debt_collection_engine().end_sessions_for_run(workflow_run_id)
+    except Exception as e:
+        logger.debug("Debt collection session release skipped: {}", e)
+    try:
+        from api.services.voice_mpesa.engine import get_voice_mpesa_engine
+
+        await get_voice_mpesa_engine().shutdown_sessions_for_run(workflow_run_id)
+    except Exception as e:
+        logger.debug("Voice M-Pesa session release skipped: {}", e)
+
+
 async def _run_pipeline(
     transport,
     workflow_id: int,
@@ -970,4 +986,5 @@ async def _run_pipeline(
         from api.services.kenyan_telephony.integration import release_kenya_call_session
 
         release_kenya_call_session(workflow_run_id)
+        await _release_call_financial_sessions(workflow_run_id)
         logger.debug(f"Cleaned up context providers for workflow run {workflow_run_id}")

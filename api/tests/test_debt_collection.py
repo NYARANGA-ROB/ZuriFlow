@@ -108,3 +108,42 @@ def test_debt_collection_engine_start():
     assert data["session_id"]
     assert "prompt" in data
     assert data["negotiation_outcome"] == "pending"
+
+
+def test_debt_collection_session_dropped_when_run_ends():
+    from unittest.mock import AsyncMock
+
+    from api.services.debt_collection.engine import DebtCollectionWorkflowEngine
+
+    async def _run():
+        engine = DebtCollectionWorkflowEngine()
+        engine._persist_session = AsyncMock()
+        engine._sessions["keep"] = DebtCollectionSession(
+            session_id="keep",
+            organization_id=1,
+            workflow_run_id=8,
+            account=DebtAccount(
+                account_id="A",
+                customer_name="Ada",
+                phone_e164="+254700000000",
+                outstanding_balance=10,
+            ),
+        )
+        engine._sessions["drop"] = DebtCollectionSession(
+            session_id="drop",
+            organization_id=1,
+            workflow_run_id=9,
+            account=DebtAccount(
+                account_id="B",
+                customer_name="Bea",
+                phone_e164="+254711111111",
+                outstanding_balance=20,
+            ),
+        )
+        dropped = await engine.end_sessions_for_run(9)
+        return engine, dropped
+
+    engine, dropped = asyncio.run(_run())
+    assert dropped == 1
+    assert engine.get_session("drop") is None
+    assert engine.get_session("keep") is not None

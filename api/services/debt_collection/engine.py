@@ -341,6 +341,20 @@ class DebtCollectionWorkflowEngine:
     def get_session(self, session_id: str) -> DebtCollectionSession | None:
         return self._sessions.get(session_id)
 
+    async def end_sessions_for_run(self, workflow_run_id: int | None) -> int:
+        """Persist and drop collection sessions so balances and phone numbers leave memory."""
+        if not workflow_run_id:
+            return 0
+        matches = [
+            session
+            for session in list(self._sessions.values())
+            if session.workflow_run_id == workflow_run_id
+        ]
+        for session in matches:
+            await self._persist_session(session)
+            self._sessions.pop(session.session_id, None)
+        return len(matches)
+
     def _require(self, session_id: str) -> DebtCollectionSession:
         session = self._sessions.get(session_id)
         if session is None:

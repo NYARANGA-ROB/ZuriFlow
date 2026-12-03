@@ -202,6 +202,19 @@ class VoiceMpesaWorkflowEngine:
         }:
             await self._fail_payment(session, cancelled=False)
 
+    async def shutdown_sessions_for_run(self, workflow_run_id: int | None) -> int:
+        """Stop payment watchers and drop in-memory sessions for a finished call."""
+        if not workflow_run_id:
+            return 0
+        session_ids = [
+            session_id
+            for session_id, session in list(self._sessions.items())
+            if session.workflow_run_id == workflow_run_id
+        ]
+        for session_id in session_ids:
+            await self.shutdown_session(session_id)
+        return len(session_ids)
+
     async def shutdown_session(self, session_id: str) -> None:
         watcher = self._watchers.pop(session_id, None)
         if watcher and not watcher.done():

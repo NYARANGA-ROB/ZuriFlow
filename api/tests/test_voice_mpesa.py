@@ -108,3 +108,34 @@ async def test_decline_payment():
 
     assert result.handled is True
     assert session.state == VoicePaymentState.DECLINED
+
+
+@pytest.mark.asyncio
+async def test_shutdown_sessions_for_run_drops_only_that_call():
+    engine = VoiceMpesaWorkflowEngine()
+    with (
+        patch.object(engine, "_persist_session", AsyncMock()),
+        patch.object(
+            engine,
+            "_voice_config",
+            AsyncMock(return_value=type("C", (), {"default_amount": 50.0})()),
+        ),
+    ):
+        await engine.ensure_session(
+            session_id="pay-keep",
+            organization_id=1,
+            workflow_run_id=3,
+            phone_e164="+254700000010",
+            amount=10.0,
+        )
+        await engine.ensure_session(
+            session_id="pay-drop",
+            organization_id=1,
+            workflow_run_id=4,
+            phone_e164="+254700000011",
+            amount=20.0,
+        )
+        dropped = await engine.shutdown_sessions_for_run(4)
+    assert dropped == 1
+    assert engine.get_session("pay-drop") is None
+    assert engine.get_session("pay-keep") is not None
