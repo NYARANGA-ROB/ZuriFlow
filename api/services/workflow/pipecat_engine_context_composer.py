@@ -27,7 +27,7 @@ TTS_MARKER = "▸"  # Generate dynamic TTS text
 
 RECORDING_RESPONSE_MODE_INSTRUCTIONS = """\
 RESPONSE MODE INSTRUCTIONS - MANDATORY FORMAT:
-Every response you generate MUST begin with excatcly one response mode indicator.
+Every response you generate MUST begin with exactly one response mode indicator.
 You have two modes for responding:
 
 1. DYNAMIC SPEECH (▸): Generate text that will be converted to speech by TTS.
@@ -40,8 +40,8 @@ You have two modes for responding:
 
 RULES:
 - Your response MUST start with either ▸ or ● as the very first character.
-- For ▸ (dynamic speech): Follow with a space and your response to be generated using TTS engine. Dont mix with ●
-- For ● (pre-recorded audio): Follow with a space and recording_id of the audio clip with its transcript. Dont mix with ▸
+- For ▸ (dynamic speech): Follow with a space and your response to be generated using TTS engine. Do not mix with ●
+- For ● (pre-recorded audio): Follow with a space and recording_id of the audio clip with its transcript. Do not mix with ▸
 - Use ● when a pre-recorded message matches the situation well.
 - Use ▸ when you need to generate a dynamic, contextual response.
 - *NEVER* mix modes in a single response, since we rely on the markers to decide whether to play using TTS or Pre-recorded audio."""

@@ -40,6 +40,7 @@ def build_pipeline(
     recording_router=None,
     dtmf_processor=None,
     ivr_processor=None,
+    kenya_session_id: str | None = None,
 ):
     """Build the main pipeline with all components.
 
@@ -67,7 +68,9 @@ def build_pipeline(
             KenyanTranscriptProcessor,
         )
 
-        processors.append(KenyanTranscriptProcessor())
+        processors.append(
+            KenyanTranscriptProcessor(session_id=kenya_session_id or "telephony")
+        )
         logger.info("Kenyan transcript normalization enabled in telephony pipeline")
 
     # Insert voicemail detector after STT if enabled
@@ -126,6 +129,7 @@ def build_realtime_pipeline(
     pipeline_engine_callback_processor,
     pipeline_metrics_aggregator,
     voicemail_detector=None,
+    kenya_session_id: str | None = None,
 ):
     """Build a pipeline for realtime (speech-to-speech) LLM services.
 
@@ -167,7 +171,9 @@ def build_realtime_pipeline(
             KenyanTranscriptProcessor,
         )
 
-        processors.append(KenyanTranscriptProcessor(session_id="realtime_s2s"))
+        processors.append(
+            KenyanTranscriptProcessor(session_id=kenya_session_id or "realtime_s2s")
+        )
         logger.info("Kenyan transcript normalization enabled in speech-to-speech pipeline")
 
     from api.services.pipecat.turn_latency_processor import TurnLatencyProcessor

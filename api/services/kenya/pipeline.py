@@ -213,9 +213,14 @@ def _classify(normalized: str, *, original: str) -> ClassificationResult | None:
     try:
         from api.services.kenyan_intent.classifier import KenyanIntentClassifier
 
-        result = KenyanIntentClassifier().classify(original)
-        result.original_text = original
-        result.normalized_text = normalized
+        source = original.strip()
+        canonical = (normalized or source).strip()
+        # Keep the caller's words and the rewritten utterance so a Sheng
+        # phrase and its English meaning can both match.
+        text = source if canonical.lower() == source.lower() else f"{source}\n{canonical}"
+        result = KenyanIntentClassifier().classify(text)
+        result.original_text = source
+        result.normalized_text = canonical
         return result
     except Exception:
         return None

@@ -842,6 +842,9 @@ async def _run_pipeline(
         )
 
     # Build the pipeline
+    from api.services.kenyan_telephony.integration import kenya_call_session_id
+
+    call_session_id = kenya_call_session_id(workflow_run_id)
     if is_realtime:
         pipeline = build_realtime_pipeline(
             transport,
@@ -852,6 +855,7 @@ async def _run_pipeline(
             pipeline_engine_callback_processor,
             pipeline_metrics_aggregator,
             voicemail_detector=voicemail_detector,
+            kenya_session_id=call_session_id,
         )
     else:
         pipeline = build_pipeline(
@@ -868,6 +872,7 @@ async def _run_pipeline(
             recording_router=recording_router,
             dtmf_processor=dtmf_processor,
             ivr_processor=ivr_processor,
+            kenya_session_id=call_session_id,
         )
 
     # Create pipeline task with audio configuration

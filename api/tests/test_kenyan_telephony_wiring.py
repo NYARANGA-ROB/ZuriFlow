@@ -11,9 +11,25 @@ from pipecat.processors.frame_processor import FrameDirection
 from api.services.kenya.config import KenyaLanguage
 from api.services.kenya.entities import ExtractedEntities
 from api.services.kenya.language import ConversationalMix, DetectedStyle, LanguageGuess
-from api.services.kenya.pipeline import KenyaTurn
-from api.services.kenyan_telephony.integration import normalize_telephony_transcript
+from api.services.kenya.pipeline import KenyaTurn, process_kenya_turn
+from api.services.kenya.session import get_kenya_session_store
+from api.services.kenyan_telephony.integration import (
+    kenya_call_session_id,
+    normalize_telephony_transcript,
+)
 from api.services.pipecat.kenyan_transcript_processor import KenyanTranscriptProcessor
+
+
+def test_kenya_sessions_are_isolated_per_call():
+    first = kenya_call_session_id(11)
+    second = kenya_call_session_id(22)
+    assert first != second
+    process_kenya_turn("hello there", session_id=first)
+    process_kenya_turn("habari yako", session_id=second)
+    process_kenya_turn("I need my balance", session_id=first)
+    store = get_kenya_session_store()
+    assert store.get(first).turn_count == 2
+    assert store.get(second).turn_count == 1
 
 
 def test_normalize_telephony_transcript_disabled(monkeypatch):

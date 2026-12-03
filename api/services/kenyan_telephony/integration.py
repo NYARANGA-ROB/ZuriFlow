@@ -17,6 +17,13 @@ def kenyan_telephony_enabled() -> bool:
     return KENYAN_NORMALIZE_ENABLED or KENYAN_CONVERSATION_ENABLED
 
 
+def kenya_call_session_id(workflow_run_id: int | None) -> str:
+    """Isolate language lock, clarification streaks, and intent per call."""
+    if workflow_run_id:
+        return f"run:{int(workflow_run_id)}"
+    return "telephony"
+
+
 def normalize_telephony_transcript(text: str) -> str:
     """Normalize caller STT text on telephony/WebRTC Pipecat paths."""
     if not text or not kenyan_telephony_enabled():
