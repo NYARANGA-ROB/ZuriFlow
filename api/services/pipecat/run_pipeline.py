@@ -967,4 +967,7 @@ async def _run_pipeline(
         # whereas engine.cleanup() runs in a pipecat event-handler task.
         await engine.close_mcp_sessions()
         await feedback_observer.cleanup()
+        from api.services.kenyan_telephony.integration import release_kenya_call_session
+
+        release_kenya_call_session(workflow_run_id)
         logger.debug(f"Cleaned up context providers for workflow run {workflow_run_id}")

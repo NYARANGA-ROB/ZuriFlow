@@ -24,6 +24,25 @@ def kenya_call_session_id(workflow_run_id: int | None) -> str:
     return "telephony"
 
 
+def release_kenya_call_session(workflow_run_id: int | None) -> None:
+    """Drop in-memory call state, including recent transcripts, when a run ends."""
+    session_id = kenya_call_session_id(workflow_run_id)
+    if not workflow_run_id:
+        return
+    try:
+        from api.services.kenya.session import get_kenya_session_store
+
+        get_kenya_session_store().drop(session_id)
+    except Exception as e:
+        logger.debug("Kenya session release skipped: {}", e)
+    try:
+        from api.services.kenyan_intent.service import get_realtime_intent_service
+
+        get_realtime_intent_service().end_session(session_id)
+    except Exception as e:
+        logger.debug("Kenya intent session release skipped: {}", e)
+
+
 def normalize_telephony_transcript(text: str) -> str:
     """Normalize caller STT text on telephony/WebRTC Pipecat paths."""
     if not text or not kenyan_telephony_enabled():

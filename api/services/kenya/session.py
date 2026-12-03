@@ -57,6 +57,12 @@ class KenyaSessionStore:
             self._sessions[session_id] = KenyaIntelligenceSession(session_id=session_id)
         return self._sessions[session_id]
 
+    def contains(self, session_id: str) -> bool:
+        return session_id in self._sessions
+
+    def drop(self, session_id: str) -> KenyaIntelligenceSession | None:
+        return self._sessions.pop(session_id, None)
+
     def apply_language(
         self, session: KenyaIntelligenceSession, guess: LanguageGuess
     ) -> None:

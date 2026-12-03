@@ -16,6 +16,7 @@ from api.services.kenya.session import get_kenya_session_store
 from api.services.kenyan_telephony.integration import (
     kenya_call_session_id,
     normalize_telephony_transcript,
+    release_kenya_call_session,
 )
 from api.services.pipecat.kenyan_transcript_processor import KenyanTranscriptProcessor
 
@@ -29,6 +30,9 @@ def test_kenya_sessions_are_isolated_per_call():
     process_kenya_turn("I need my balance", session_id=first)
     store = get_kenya_session_store()
     assert store.get(first).turn_count == 2
+    assert store.get(second).turn_count == 1
+    release_kenya_call_session(11)
+    assert store.contains(first) is False
     assert store.get(second).turn_count == 1
 
 
