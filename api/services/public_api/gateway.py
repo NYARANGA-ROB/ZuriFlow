@@ -37,7 +37,7 @@ _PUBLIC_AGENT_ROUTES: list[GatewayRouteInfo] = [
 
 
 class ApiGateway:
-    """Central registry for the Dograh public API platform."""
+    """Central registry for the ZuriFlow public API platform."""
 
     def info(self) -> dict:
         return {
@@ -54,8 +54,8 @@ class ApiGateway:
                 "headers": ["X-RateLimit-Limit", "X-RateLimit-Remaining", "Retry-After"],
             },
             "webhooks": {
-                "signature_header": "X-Dograh-Signature",
-                "timestamp_header": "X-Dograh-Timestamp",
+                "signature_header": "X-ZuriFlow-Signature",
+                "timestamp_header": "X-ZuriFlow-Timestamp",
                 "algorithm": "HMAC-SHA256",
             },
             "sdk": {

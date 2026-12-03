@@ -9,21 +9,21 @@ spec:
   groups:
     - name: dograh.voice
       rules:
-        - alert: DograhApiDown
+        - alert: ZuriFlowApiDown
           expr: up{job="dograh-api"} == 0
           for: 2m
           labels:
             severity: critical
           annotations:
-            summary: Dograh API scrape target is down
-        - alert: DograhHighCallLatency
+            summary: ZuriFlow API scrape target is down
+        - alert: ZuriFlowHighCallLatency
           expr: histogram_quantile(0.95, sum(rate(dograh_voice_ttfb_seconds_bucket[5m])) by (le)) > 2
           for: 5m
           labels:
             severity: warning
           annotations:
             summary: p95 voice TTFB exceeds 2s
-        - alert: DograhInferenceUnreachable
+        - alert: ZuriFlowInferenceUnreachable
           expr: dograh_local_inference_endpoint_up == 0
           for: 3m
           labels:

@@ -1,4 +1,4 @@
-"""Quota checking service for Dograh credits.
+"""Quota checking service for ZuriFlow credits.
 
 This module provides reusable quota checking functionality that can be used
 across different endpoints (WebRTC signaling, telephony, public API triggers).
@@ -232,7 +232,7 @@ async def _authorize_hosted_workflow_run_start(
         or remaining < MINIMUM_DOGRAH_CREDITS_FOR_CALL
     ):
         logger.warning(
-            "Insufficient Dograh billing v2 credits for org {}: {:.2f} credits remaining",
+            "Insufficient ZuriFlow billing v2 credits for org {}: {:.2f} credits remaining",
             organization_id,
             remaining,
         )
@@ -258,7 +258,7 @@ async def _authorize_hosted_workflow_run_start(
             True,
         )
     logger.info(
-        "Dograh billing v2 run authorization passed for org {}: {:.2f} credits remaining",
+        "ZuriFlow billing v2 run authorization passed for org {}: {:.2f} credits remaining",
         organization_id,
         remaining,
     )
@@ -283,17 +283,17 @@ async def _authorize_legacy_dograh_keys(
             # Require at least $0.10 for a short call
             if remaining < MINIMUM_DOGRAH_CREDITS_FOR_CALL:
                 logger.warning(
-                    f"Insufficient Dograh credits for key ...{api_key[-8:]}: "
+                    f"Insufficient ZuriFlow credits for key ...{api_key[-8:]}: "
                     f"${remaining:.2f} remaining"
                 )
                 return _insufficient_legacy_quota_result()
 
             logger.info(
-                f"Dograh quota check passed for key ...{api_key[-8:]}: "
+                f"ZuriFlow quota check passed for key ...{api_key[-8:]}: "
                 f"{remaining:.2f} credits remaining"
             )
         except Exception as e:
-            logger.error(f"Failed to check quota for Dograh key: {str(e)}")
+            logger.error(f"Failed to check quota for ZuriFlow key: {str(e)}")
             error_str = str(e)
             if "404" in error_str or "not found" in error_str.lower():
                 return QuotaCheckResult(

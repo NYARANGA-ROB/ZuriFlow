@@ -424,7 +424,7 @@ class SignalingManager:
         if org_id:
             set_current_org_id(org_id)
 
-        # Check Dograh quota before initiating the call (apply per-workflow
+        # Check ZuriFlow quota before initiating the call (apply per-workflow
         # model_overrides so we evaluate the keys this workflow will use).
         quota_result = await authorize_workflow_run_start(
             workflow_id=workflow_id,

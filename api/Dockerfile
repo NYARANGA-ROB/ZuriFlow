@@ -152,7 +152,7 @@ COPY --chown=dograh:dograh ./scripts/entrypoints ./scripts/entrypoints
 COPY --from=ts-deps --chown=dograh:dograh /ts_validator/node_modules ./api/mcp_server/ts_validator/node_modules
 
 # Product documentation — read at runtime by the MCP docs tools
-# (search_dograh_docs / fetch_dograh_doc) so agents can learn Dograh.
+# (search_dograh_docs / fetch_dograh_doc) so agents can learn ZuriFlow.
 COPY --chown=dograh:dograh ./docs ./docs
 
 ENV PYTHONPATH=/app

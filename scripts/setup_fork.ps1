@@ -23,7 +23,7 @@ try {
 }
 
 Write-Host '+==============================================================+' -ForegroundColor Blue
-Write-Host '|              Dograh Contributor Bootstrap                    |' -ForegroundColor Blue
+Write-Host '|              ZuriFlow Contributor Bootstrap                    |' -ForegroundColor Blue
 Write-Host '+==============================================================+' -ForegroundColor Blue
 Write-Host ''
 

@@ -1,6 +1,6 @@
 Thank you for installing {{ .Chart.Name }}!
 
-Dograh AI voice platform is being deployed to namespace {{ .Release.Namespace }}.
+ZuriFlow AI voice platform is being deployed to namespace {{ .Release.Namespace }}.
 
 1. Get the application URL:
 {{- if .Values.ingress.enabled }}

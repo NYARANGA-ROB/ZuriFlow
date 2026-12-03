@@ -30,7 +30,7 @@ trap cleanup EXIT
 
 echo -e "${BLUE}"
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║              Dograh Custom Domain Setup                      ║"
+echo "║              ZuriFlow Custom Domain Setup                      ║"
 echo "║     Automated Let's Encrypt SSL certificate setup            ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
@@ -41,8 +41,8 @@ fi
 
 if [[ ! -d "dograh" ]]; then
     echo -e "${RED}Error: 'dograh' directory not found.${NC}"
-    echo -e "${YELLOW}Please run this script from the directory containing your Dograh installation.${NC}"
-    echo -e "${YELLOW}If you haven't set up Dograh yet, run the remote setup first:${NC}"
+    echo -e "${YELLOW}Please run this script from the directory containing your ZuriFlow installation.${NC}"
+    echo -e "${YELLOW}If you haven't set up ZuriFlow yet, run the remote setup first:${NC}"
     echo -e "${BLUE}  curl -o setup_remote.sh https://raw.githubusercontent.com/dograh-hq/dograh/main/scripts/setup_remote.sh && chmod +x setup_remote.sh && ./setup_remote.sh${NC}"
     exit 1
 fi
@@ -97,7 +97,7 @@ else
 fi
 echo -e "${GREEN}✓ Certbot installed${NC}"
 
-echo -e "${BLUE}[3/7] Stopping Dograh services...${NC}"
+echo -e "${BLUE}[3/7] Stopping ZuriFlow services...${NC}"
 cd dograh
 DOGRAH_DEPLOY_PROJECT_DIR="$(pwd)"
 
@@ -109,7 +109,7 @@ dograh_require_init_compose_layout "$(pwd)"
 
 if docker compose --profile remote ps --quiet 2>/dev/null | grep -q .; then
     docker compose --profile remote down
-    echo -e "${GREEN}✓ Dograh services stopped${NC}"
+    echo -e "${GREEN}✓ ZuriFlow services stopped${NC}"
 else
     echo -e "${YELLOW}⚠ No running services found${NC}"
 fi
@@ -211,7 +211,7 @@ else
 fi
 
 echo ""
-echo -e "${BLUE}[7/7] Starting Dograh services through validated startup wrapper...${NC}"
+echo -e "${BLUE}[7/7] Starting ZuriFlow services through validated startup wrapper...${NC}"
 ./remote_up.sh
 
 echo ""

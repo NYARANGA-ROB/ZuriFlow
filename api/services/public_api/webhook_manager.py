@@ -157,10 +157,10 @@ class WebhookManager:
         headers = {
             "Content-Type": "application/json",
             "User-Agent": f"{APP_NAME}-Webhooks/1.0",
-            "X-Dograh-Event": payload.type,
-            "X-Dograh-Delivery": payload.id,
-            "X-Dograh-Timestamp": timestamp,
-            "X-Dograh-Signature": signature,
+            "X-ZuriFlow-Event": payload.type,
+            "X-ZuriFlow-Delivery": payload.id,
+            "X-ZuriFlow-Timestamp": timestamp,
+            "X-ZuriFlow-Signature": signature,
         }
 
         try:

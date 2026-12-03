@@ -1,6 +1,6 @@
 # Voice AI on GCP — Private VPC Deployment Playbook
 
-A step-by-step guide to deploying a voice AI stack (Dograh + Claude/Gemini + STT/TTS) entirely within a customer's GCP project, with no data leaving their VPC.
+A step-by-step guide to deploying a voice AI stack (ZuriFlow + Claude/Gemini + STT/TTS) entirely within a customer's GCP project, with no data leaving their VPC.
 
 ---
 
@@ -8,7 +8,7 @@ A step-by-step guide to deploying a voice AI stack (Dograh + Claude/Gemini + STT
 
 One VPC in the customer's GCP project. Inside it:
 
-- A **GKE cluster** running Dograh (orchestration + Pipecat pipeline).
+- A **GKE cluster** running ZuriFlow (orchestration + Pipecat pipeline).
 - A single **Private Service Connect (PSC) endpoint** to the `all-apis` bundle. This gives private access to *every* `*.googleapis.com` service in one shot — Vertex AI (Claude + Gemini), Cloud Speech-to-Text, Cloud Text-to-Speech, Cloud Storage, KMS, everything.
 - Third-party TTS/STT (ElevenLabs or Deepgram) either as a Vertex Model Garden partner endpoint or as a Helm chart on the same GKE cluster.
 - A **VPC Service Controls perimeter** around the project so leaked credentials can't exfiltrate data outside the perimeter.
@@ -19,7 +19,7 @@ One VPC in the customer's GCP project. Inside it:
 │  │                                                                     │   │
 │  │   ┌──────────────────┐         ┌──────────────────────────┐         │   │
 │  │   │  GKE Cluster     │  ────▶  │  PSC Endpoint            │ ──▶ Vertex AI
-│  │   │  (Dograh pods)   │         │  192.168.255.230         │ ──▶ Cloud STT
+│  │   │  (ZuriFlow pods)   │         │  192.168.255.230         │ ──▶ Cloud STT
 │  │   │  + optional      │         │  target: all-apis bundle │ ──▶ Cloud TTS
 │  │   │  Deepgram pods   │         └──────────────────────────┘         │   │
 │  │   └──────────────────┘                                              │   │
@@ -36,7 +36,7 @@ Traffic from GKE pods to Vertex AI, STT, and TTS resolves via private DNS to the
 
 ## Phase 1 — VPC and PSC endpoint to Google APIs
 
-This is the single piece of plumbing that gives Dograh private access to Vertex AI (Claude/Gemini), Cloud STT, and Cloud TTS.
+This is the single piece of plumbing that gives ZuriFlow private access to Vertex AI (Claude/Gemini), Cloud STT, and Cloud TTS.
 
 ### 1.1 Set variables and enable APIs
 
@@ -150,7 +150,7 @@ gemini = genai.Client(vertexai=True, location="us-east1", project=PROJECT_ID)
 
 ---
 
-## Phase 3 — Deploy Dograh on GKE in the same VPC
+## Phase 3 — Deploy ZuriFlow on GKE in the same VPC
 
 ### 3.1 Create a private GKE cluster
 
@@ -169,13 +169,13 @@ gcloud container clusters create dograh-cluster \
 gcloud container clusters get-credentials dograh-cluster --region=$REGION
 ```
 
-### 3.2 Install Dograh via Helm
+### 3.2 Install ZuriFlow via Helm
 
 ```bash
 helm install dograh ./charts/dograh -n dograh --create-namespace
 ```
 
-Dograh pods inherit the VPC's DNS, so any call to `aiplatform.googleapis.com`, `speech.googleapis.com`, or `texttospeech.googleapis.com` automatically routes through the PSC endpoint.
+ZuriFlow pods inherit the VPC's DNS, so any call to `aiplatform.googleapis.com`, `speech.googleapis.com`, or `texttospeech.googleapis.com` automatically routes through the PSC endpoint.
 
 ### 3.3 Configure Workload Identity
 
@@ -262,7 +262,7 @@ gcloud access-context-manager policies list --organization=YOUR_ORG_ID
 
 # Create the perimeter
 gcloud access-context-manager perimeters create dograh-perimeter \
-  --title="Dograh VPC-SC Perimeter" \
+  --title="ZuriFlow VPC-SC Perimeter" \
   --resources=projects/$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)') \
   --restricted-services=aiplatform.googleapis.com,speech.googleapis.com,texttospeech.googleapis.com,storage.googleapis.com,cloudkms.googleapis.com \
   --policy=YOUR_POLICY_ID
@@ -289,7 +289,7 @@ Then attach the key to resources as needed (Vertex AI, Cloud Storage, GKE etcd, 
 
 ## Phase 6 — Verification checklist
 
-Run these from a Dograh pod inside the cluster:
+Run these from a ZuriFlow pod inside the cluster:
 
 ```bash
 # DNS resolves to PSC IP, not public Google IPs
@@ -370,7 +370,7 @@ gcloud container clusters create dograh-cluster --region=$REGION \
 
 # 8. VPC-SC perimeter (after getting org policy ID)
 gcloud access-context-manager perimeters create dograh-perimeter \
-  --title="Dograh VPC-SC Perimeter" \
+  --title="ZuriFlow VPC-SC Perimeter" \
   --resources=projects/$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)') \
   --restricted-services=aiplatform.googleapis.com,speech.googleapis.com,texttospeech.googleapis.com,storage.googleapis.com,cloudkms.googleapis.com \
   --policy=YOUR_POLICY_ID

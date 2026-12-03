@@ -345,7 +345,7 @@ class Type(Enum):
 
 class PresetToolParameter(BaseModel):
     """
-    A parameter injected by Dograh at runtime.
+    A parameter injected by ZuriFlow at runtime.
     """
 
     name: Annotated[str, Field(title='Name')]
@@ -632,7 +632,7 @@ class HttpApiConfig(BaseModel):
         list[PresetToolParameter] | None, Field(title='Preset Parameters')
     ] = None
     """
-    Parameters injected by Dograh from fixed values or workflow context templates.
+    Parameters injected by ZuriFlow from fixed values or workflow context templates.
     """
     timeout_ms: Annotated[
         TimeoutMs | None, Field(title='Timeout Ms', validate_default=True)

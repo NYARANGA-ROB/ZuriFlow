@@ -1,4 +1,4 @@
-# Default values for Dograh production deployment.
+# Default values for ZuriFlow production deployment.
 # Override per environment with values-production.yaml or --set flags.
 
 global:

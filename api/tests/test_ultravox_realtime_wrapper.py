@@ -14,8 +14,8 @@ from api.schemas.ai_model_configuration import EffectiveAIModelConfiguration
 from api.services.configuration.registry import UltravoxRealtimeLLMConfiguration
 from api.services.pipecat.realtime.ultravox_realtime import (
     _RESUMPTION_USER_MESSAGE,
-    DograhUltravoxOneShotInputParams,
-    DograhUltravoxRealtimeLLMService,
+    ZuriFlowUltravoxOneShotInputParams,
+    ZuriFlowUltravoxRealtimeLLMService,
 )
 from api.services.pipecat.service_factory import create_realtime_llm_service
 
@@ -45,14 +45,14 @@ class _MessageSocket:
             raise StopAsyncIteration
 
 
-def _make_service() -> DograhUltravoxRealtimeLLMService:
-    service = DograhUltravoxRealtimeLLMService(
-        params=DograhUltravoxOneShotInputParams(
+def _make_service() -> ZuriFlowUltravoxRealtimeLLMService:
+    service = ZuriFlowUltravoxRealtimeLLMService(
+        params=ZuriFlowUltravoxOneShotInputParams(
             api_key="test-key",
             model="ultravox-v0.7",
             output_medium="voice",
         ),
-        settings=DograhUltravoxRealtimeLLMService.Settings(
+        settings=ZuriFlowUltravoxRealtimeLLMService.Settings(
             model="ultravox-v0.7",
             output_medium="voice",
         ),
@@ -110,7 +110,7 @@ async def test_system_instruction_update_marks_reconnect_required():
     service._has_connected_once = True
 
     changed = await service._update_settings(
-        DograhUltravoxRealtimeLLMService.Settings(system_instruction="new instruction")
+        ZuriFlowUltravoxRealtimeLLMService.Settings(system_instruction="new instruction")
     )
 
     assert "system_instruction" in changed
@@ -286,13 +286,13 @@ def test_build_one_shot_params_uses_explicit_greeting_text():
     service = _make_service()
 
     params = service._build_one_shot_params(
-        greeting_text="Welcome to Dograh",
+        greeting_text="Welcome to ZuriFlow",
         initial_messages=None,
         agent_speaks_first=True,
     )
 
     assert params.extra["firstSpeakerSettings"] == {
-        "agent": {"text": "Welcome to Dograh"}
+        "agent": {"text": "Welcome to ZuriFlow"}
     }
 
 
@@ -445,7 +445,7 @@ def test_factory_creates_dograh_ultravox_realtime_service():
         audio_config=SimpleNamespace(),
     )
 
-    assert isinstance(service, DograhUltravoxRealtimeLLMService)
+    assert isinstance(service, ZuriFlowUltravoxRealtimeLLMService)
     assert service._params.voice == "Mark"
 
 

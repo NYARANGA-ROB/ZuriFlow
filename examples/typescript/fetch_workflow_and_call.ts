@@ -4,13 +4,13 @@
 //   npm install @dograh/sdk
 //
 // Environment variables:
-//   DOGRAH_API_ENDPOINT  - Dograh API base URL (e.g. http://localhost:8000)
+//   DOGRAH_API_ENDPOINT  - ZuriFlow API base URL (e.g. http://localhost:8000)
 //   DOGRAH_API_TOKEN     - API token sent as X-API-Key
 //
 // Run:
 //   npx tsx fetch_workflow_and_call.ts
 
-import { DograhClient } from "@dograh/sdk";
+import { ZuriFlowClient } from "@dograh/sdk";
 
 // Numeric workflow ID to fetch and call with.
 const WORKFLOW_ID = 1;
@@ -23,7 +23,7 @@ async function main(): Promise<void> {
 
     if (!apiToken) throw new Error("DOGRAH_API_TOKEN is required");
 
-    const client = new DograhClient({
+    const client = new ZuriFlowClient({
         baseUrl: apiEndpoint,
         apiKey: apiToken,
     });

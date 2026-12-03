@@ -1,9 +1,9 @@
 ---
 title: "Introduction"
-description: "Build and operate Dograh voice AI agents programmatically from Python or TypeScript"
+description: "Build and operate ZuriFlow voice AI agents programmatically from Python or TypeScript"
 ---
 
-Dograh ships official SDKs for **Python** and **TypeScript** that wrap the Dograh REST API and the workflow builder. Use them to create or edit agents, place outbound calls, and inspect runs from your own code.
+ZuriFlow ships official SDKs for **Python** and **TypeScript** that wrap the ZuriFlow REST API and the workflow builder. Use them to create or edit agents, place outbound calls, and inspect runs from your own code.
 
 - **Python** — [`dograh-sdk`](https://pypi.org/project/dograh-sdk/) on PyPI
 - **TypeScript** — [`@dograh/sdk`](https://www.npmjs.com/package/@dograh/sdk) on npm
@@ -29,17 +29,17 @@ Both SDKs read the API key from the `DOGRAH_API_KEY` environment variable by def
 
 <CodeGroup>
 ```python Python
-from dograh_sdk import DograhClient
+from dograh_sdk import ZuriFlowClient
 
-client = DograhClient(
+client = ZuriFlowClient(
     base_url="https://app.dograh.com",
     api_key="YOUR_API_KEY",
 )
 ```
 ```typescript TypeScript
-import { DograhClient } from "@dograh/sdk";
+import { ZuriFlowClient } from "@dograh/sdk";
 
-const client = new DograhClient({
+const client = new ZuriFlowClient({
     baseUrl: "https://app.dograh.com",
     apiKey: "YOUR_API_KEY",
 });

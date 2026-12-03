@@ -1,5 +1,5 @@
 {{/*
-Dograh Helm helpers
+ZuriFlow Helm helpers
 */}}
 {{- define "dograh.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}

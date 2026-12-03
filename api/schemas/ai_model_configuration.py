@@ -6,10 +6,10 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from api.services.configuration.registry import (
-    DograhEmbeddingsConfiguration,
-    DograhLLMService,
-    DograhSTTService,
-    DograhTTSService,
+    ZuriFlowEmbeddingsConfiguration,
+    ZuriFlowLLMService,
+    ZuriFlowSTTService,
+    ZuriFlowTTSService,
     EmbeddingsConfig,
     LLMConfig,
     RealtimeConfig,
@@ -49,7 +49,7 @@ class EffectiveAIModelConfiguration(BaseModel):
         return data
 
 
-class DograhManagedAIModelConfiguration(BaseModel):
+class ZuriFlowManagedAIModelConfiguration(BaseModel):
     api_key: str
     voice: str = DOGRAH_DEFAULT_VOICE
     speed: float = Field(default=1.0, ge=DOGRAH_SPEED_MIN, le=DOGRAH_SPEED_MAX)
@@ -100,7 +100,7 @@ class BYOKAIModelConfiguration(BaseModel):
 class OrganizationAIModelConfigurationV2(BaseModel):
     version: Literal[2] = 2
     mode: Literal["dograh", "byok"]
-    dograh: DograhManagedAIModelConfiguration | None = None
+    dograh: ZuriFlowManagedAIModelConfiguration | None = None
     byok: BYOKAIModelConfiguration | None = None
 
     @model_validator(mode="after")
@@ -152,28 +152,28 @@ def compile_ai_model_configuration_v2(
 
 
 def _compile_dograh_configuration(
-    configuration: DograhManagedAIModelConfiguration,
+    configuration: ZuriFlowManagedAIModelConfiguration,
 ) -> EffectiveAIModelConfiguration:
     return EffectiveAIModelConfiguration(
-        llm=DograhLLMService(
+        llm=ZuriFlowLLMService(
             provider=ServiceProviders.DOGRAH,
             api_key=configuration.api_key,
             model="default",
         ),
-        tts=DograhTTSService(
+        tts=ZuriFlowTTSService(
             provider=ServiceProviders.DOGRAH,
             api_key=configuration.api_key,
             model="default",
             voice=configuration.voice,
             speed=configuration.speed,
         ),
-        stt=DograhSTTService(
+        stt=ZuriFlowSTTService(
             provider=ServiceProviders.DOGRAH,
             api_key=configuration.api_key,
             model="default",
             language=configuration.language,
         ),
-        embeddings=DograhEmbeddingsConfiguration(
+        embeddings=ZuriFlowEmbeddingsConfiguration(
             provider=ServiceProviders.DOGRAH,
             api_key=configuration.api_key,
             model="default",
@@ -187,4 +187,4 @@ def _reject_dograh_provider(section: str, service) -> None:
     if service is None:
         return
     if getattr(service, "provider", None) == ServiceProviders.DOGRAH:
-        raise ValueError(f"BYOK {section} cannot use Dograh provider")
+        raise ValueError(f"BYOK {section} cannot use ZuriFlow provider")

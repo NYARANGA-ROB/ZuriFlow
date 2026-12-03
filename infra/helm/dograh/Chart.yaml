@@ -1,6 +1,6 @@
 apiVersion: v2
 name: dograh
-description: Production Helm chart for the Dograh AI voice platform
+description: Production Helm chart for the ZuriFlow AI voice platform
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
@@ -9,5 +9,5 @@ keywords:
   - telephony
   - websocket
 maintainers:
-  - name: Dograh
+  - name: ZuriFlow
     url: https://github.com/dograh-hq/dograh

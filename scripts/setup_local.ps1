@@ -147,7 +147,7 @@ function Assert-PathExists([string]$Path, [string]$Message) {
 
 Write-Info ''
 Write-Info '╔══════════════════════════════════════════════════════════════╗'
-Write-Info '║                    Dograh Local Setup                        ║'
+Write-Info '║                    ZuriFlow Local Setup                        ║'
 Write-Info '║       Local docker deployment, optional TURN server          ║'
 Write-Info '╚══════════════════════════════════════════════════════════════╝'
 Write-Info ''
@@ -246,7 +246,7 @@ $ossJwtSecret = New-HexSecret 32
 $postgresPassword = New-HexSecret 32
 
 $envLines = @(
-    '# Container registry for Dograh images'
+    '# Container registry for ZuriFlow images'
     "REGISTRY=$Registry"
     ''
     '# JWT secret for OSS authentication'
@@ -292,11 +292,11 @@ if ($UseCoturn) {
 }
 Write-Host ''
 if ($UseCoturn) {
-    Write-Warn 'To start Dograh with TURN, run:'
+    Write-Warn 'To start ZuriFlow with TURN, run:'
     Write-Host ''
     Write-Host '  docker compose --profile local-turn up --pull always' -ForegroundColor Blue
 } else {
-    Write-Warn 'To start Dograh, run:'
+    Write-Warn 'To start ZuriFlow, run:'
     Write-Host ''
     Write-Host '  docker compose up --pull always' -ForegroundColor Blue
 }

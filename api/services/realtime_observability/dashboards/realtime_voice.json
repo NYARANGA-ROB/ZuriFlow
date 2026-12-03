@@ -127,7 +127,7 @@
     ]
   },
   "time": {"from": "now-1h", "to": "now"},
-  "title": "Dograh Realtime Voice",
+  "title": "ZuriFlow Realtime Voice",
   "uid": "dograh-realtime-voice",
   "version": 1
 }

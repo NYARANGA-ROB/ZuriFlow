@@ -1,4 +1,4 @@
-# Dograh AI Documentation
+# ZuriFlow AI Documentation
 
 ### Local Setup
 

@@ -581,7 +581,7 @@ export interface components {
             parameters?: components["schemas"]["ToolParameter"][] | null;
             /**
              * Preset Parameters
-             * @description Parameters injected by Dograh from fixed values or workflow context templates.
+             * @description Parameters injected by ZuriFlow from fixed values or workflow context templates.
              */
             preset_parameters?: components["schemas"]["PresetToolParameter"][] | null;
             /**
@@ -766,7 +766,7 @@ export interface components {
         };
         /**
          * PresetToolParameter
-         * @description A parameter injected by Dograh at runtime.
+         * @description A parameter injected by ZuriFlow at runtime.
          */
         PresetToolParameter: {
             /**

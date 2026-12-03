@@ -1,6 +1,6 @@
 # dograh-sdk
 
-Typed builder for Dograh voice-AI workflows. Fetches the node-spec catalog from
+Typed builder for ZuriFlow voice-AI workflows. Fetches the node-spec catalog from
 the ZuriFlow backend at session start, validates every call against it at the
 call site, and produces `ReactFlowDTO`-compatible JSON.
 
@@ -19,9 +19,9 @@ pip install -e sdk/python/
 ## Usage
 
 ```python
-from dograh_sdk import DograhClient, Workflow
+from dograh_sdk import ZuriFlowClient, Workflow
 
-with DograhClient(base_url="http://localhost:8000", api_key="...") as client:
+with ZuriFlowClient(base_url="http://localhost:8000", api_key="...") as client:
     wf = Workflow(client=client, name="loan_qualification")
 
     start = wf.add(

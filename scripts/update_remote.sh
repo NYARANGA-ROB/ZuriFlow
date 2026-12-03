@@ -33,7 +33,7 @@ TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 
 echo -e "${BLUE}"
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║                  Dograh Remote Update                        ║"
+echo "║                  ZuriFlow Remote Update                        ║"
 echo "║  Refresh deployment files and validate runtime config        ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"

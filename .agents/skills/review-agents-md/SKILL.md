@@ -1,6 +1,6 @@
 ---
 name: review-agents-md
-description: Audit Dograh `AGENTS.md` files for drift against the live repo and for bad scope boundaries between parent and child docs. Use when the user asks to review existing AGENTS files, identify stale guidance, decide whether a subtree needs its own `AGENTS.md`, or update the `AGENTS.md` hierarchy under the repo root, `api/`, or `ui/`.
+description: Audit ZuriFlow `AGENTS.md` files for drift against the live repo and for bad scope boundaries between parent and child docs. Use when the user asks to review existing AGENTS files, identify stale guidance, decide whether a subtree needs its own `AGENTS.md`, or update the `AGENTS.md` hierarchy under the repo root, `api/`, or `ui/`.
 ---
 
 # Review AGENTS.md
@@ -32,7 +32,7 @@ If subagents are available, refresh `references/dograh-seams.md` before relying 
 Use a prompt shaped like:
 
 ```text
-Review and refresh .agents/skills/review-agents-md/references/dograh-seams.md against the live Dograh repo. Patch only that file, and patch .agents/skills/review-agents-md/scripts/inventory_agents_md.py only if needed. Do not recurse into another seam-refresh pass. Do not review or edit any AGENTS.md files yet.
+Review and refresh .agents/skills/review-agents-md/references/dograh-seams.md against the live ZuriFlow repo. Patch only that file, and patch .agents/skills/review-agents-md/scripts/inventory_agents_md.py only if needed. Do not recurse into another seam-refresh pass. Do not review or edit any AGENTS.md files yet.
 ```
 
 If subagents are not available, do the same seam refresh locally before continuing.
@@ -78,7 +78,7 @@ For each file, write a one-line ownership statement in your notes:
 
 Check directory trees, route aggregators, registration points, and extension seams instead of relying on filenames mentioned in prose.
 
-Dograh files worth checking early:
+ZuriFlow files worth checking early:
 
 - `api/routes/main.py`
 - `api/routes/telephony.py`
@@ -107,7 +107,7 @@ Use these tests for every scope:
 - `no-gaps`: If a large or extension-heavy subtree has rules the parent cannot explain cleanly in a few lines, flag a missing child `AGENTS.md`.
 - `no-drift`: File trees, commands, extension points, and architecture claims still match the code.
 
-### 5. Dograh-specific review heuristics
+### 5. ZuriFlow-specific review heuristics
 
 #### Root `AGENTS.md`
 
@@ -123,7 +123,7 @@ Expect root to stay high-level.
 Expect `api/AGENTS.md` to orient a contributor across backend domains, not to document every local contract in full.
 
 - It should point to where routes, services, DB access, schemas, tasks, tests, and security invariants live.
-- It should accurately describe where workflow execution lives. In current Dograh, that spans `api/services/workflow/`, `api/services/pipecat/`, and post-call work in `api/tasks/run_integrations.py`.
+- It should accurately describe where workflow execution lives. In current ZuriFlow, that spans `api/services/workflow/`, `api/services/pipecat/`, and post-call work in `api/tasks/run_integrations.py`.
 - It should accurately describe telephony as a substantial subsystem, not just as one route file.
 - It should mention integration extensibility and defer package-level rules to `api/services/integrations/AGENTS.md`.
 - If `api/services/telephony/` or `api/services/workflow/` are complex enough that the parent doc becomes vague or overloaded, report `missing-child-agents`.

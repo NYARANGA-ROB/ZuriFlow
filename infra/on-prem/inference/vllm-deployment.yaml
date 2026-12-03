@@ -1,4 +1,4 @@
-# vLLM — OpenAI-compatible local LLM endpoint for on-prem Dograh.
+# vLLM — OpenAI-compatible local LLM endpoint for on-prem ZuriFlow.
 # Requires NVIDIA GPU nodes and nvidia.com/gpu device plugin.
 apiVersion: v1
 kind: PersistentVolumeClaim

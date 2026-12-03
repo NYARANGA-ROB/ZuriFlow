@@ -284,7 +284,7 @@ async def _perform_retrieval(
                     and correlation_id
                 ):
                     default_headers = {
-                        "X-Dograh-Correlation-Id": correlation_id,
+                        "X-ZuriFlow-Correlation-Id": correlation_id,
                     }
                 embedding_service = OpenAIEmbeddingService(
                     db_client=db_client,

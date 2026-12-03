@@ -1,16 +1,16 @@
 /**
- * Dograh SDK — typed builder for voice-AI workflows.
+ * ZuriFlow SDK — typed builder for voice-AI workflows.
  *
- * Runtime SDK: fetches the spec catalog from the Dograh backend at session
+ * Runtime SDK: fetches the spec catalog from the ZuriFlow backend at session
  * start and validates every `Workflow.add()` call against it. Don't import
  * per-node-type classes — the `type` argument is a string keyed against the
  * fetched spec catalog.
  *
  * @example
  * ```ts
- * import { DograhClient, Workflow } from "@dograh/sdk";
+ * import { ZuriFlowClient, Workflow } from "@dograh/sdk";
  *
- * const client = new DograhClient({ baseUrl: "http://localhost:8000", apiKey: "..." });
+ * const client = new ZuriFlowClient({ baseUrl: "http://localhost:8000", apiKey: "..." });
  * const wf = new Workflow({ client, name: "loan_qualification" });
  *
  * const start = await wf.add({
@@ -25,18 +25,18 @@
  * ```
  */
 
-export { DograhClient } from "./client.js";
+export { ZuriFlowClient } from "./client.js";
 export { PlatformClient } from "./platform.js";
 export type { PlatformClientOptions } from "./platform.js";
 export type {
-    DograhClientOptions,
-    DograhFetch,
-    DograhFetchInit,
-    DograhFetchResponse,
+    ZuriFlowClientOptions,
+    ZuriFlowFetch,
+    ZuriFlowFetchInit,
+    ZuriFlowFetchResponse,
 } from "./client.js";
 export {
     ApiError,
-    DograhSdkError,
+    ZuriFlowSdkError,
     SpecMismatchError,
     ValidationError,
 } from "./errors.js";

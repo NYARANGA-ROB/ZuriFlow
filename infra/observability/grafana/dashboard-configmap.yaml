@@ -8,7 +8,7 @@ metadata:
 data:
   dograh-realtime-voice.json: |
     {
-      "title": "Dograh Realtime Voice",
+      "title": "ZuriFlow Realtime Voice",
       "uid": "dograh-realtime-voice",
       "schemaVersion": 39,
       "version": 1,

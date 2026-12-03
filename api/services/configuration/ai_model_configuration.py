@@ -21,7 +21,7 @@ from api.schemas.ai_model_configuration import (
     BYOKAIModelConfiguration,
     BYOKPipelineAIModelConfiguration,
     BYOKRealtimeAIModelConfiguration,
-    DograhManagedAIModelConfiguration,
+    ZuriFlowManagedAIModelConfiguration,
     EffectiveAIModelConfiguration,
     OrganizationAIModelConfigurationV2,
     compile_ai_model_configuration_v2,
@@ -445,7 +445,7 @@ def _convert_any_dograh_legacy_configuration(
         speed = 1.0
     return OrganizationAIModelConfigurationV2(
         mode="dograh",
-        dograh=DograhManagedAIModelConfiguration(
+        dograh=ZuriFlowManagedAIModelConfiguration(
             api_key=dograh_key,
             voice=getattr(configuration.tts, "voice", DOGRAH_DEFAULT_VOICE)
             or DOGRAH_DEFAULT_VOICE,

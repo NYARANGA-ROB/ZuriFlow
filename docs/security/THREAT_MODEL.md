@@ -1,4 +1,4 @@
-# ZuriFlow / Dograh threat model and security controls
+# ZuriFlow / ZuriFlow threat model and security controls
 
 This document describes **engineering controls that exist in the product today**.
 It is **not** a certification, audit report, or claim of compliance with the Kenya

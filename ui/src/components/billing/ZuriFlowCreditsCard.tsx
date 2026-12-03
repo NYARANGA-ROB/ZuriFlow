@@ -15,7 +15,7 @@ import { APP_NAME } from "@/constants/branding";
 import { useLeadForms } from "@/context/LeadFormsContext";
 import { useAuth } from "@/lib/auth";
 
-export function DograhCreditsCard() {
+export function ZuriFlowCreditsCard() {
   const auth = useAuth();
   const { openHireExpert, openEnterprise } = useLeadForms();
   const [mpsCredits, setMpsCredits] = useState<MpsCreditsResponse | null>(null);

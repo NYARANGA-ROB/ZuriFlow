@@ -1,4 +1,4 @@
-# Dograh Seams
+# ZuriFlow Seams
 
 Use this file as a starting map, not as source of truth. Verify every claim against the live repo.
 
@@ -42,7 +42,7 @@ Workflow execution is not a single folder.
 
 - workflow graph, DTOs, node data, node-spec generation, QA, and tool helpers live under `api/services/workflow/`
 - live pipeline execution lives under `api/services/pipecat/`
-- Dograh-specific realtime provider adapters live under `api/services/pipecat/realtime/`
+- ZuriFlow-specific realtime provider adapters live under `api/services/pipecat/realtime/`
 - post-call QA, registered integrations, and webhook execution live in `api/tasks/run_integrations.py`
 
 If `api/AGENTS.md` implies workflow execution lives in only one place, treat that as suspicious.
@@ -117,7 +117,7 @@ The live code instead uses provider packages under `providers/<name>/`, registry
 These are review prompts, not frozen conclusions.
 
 - pay extra attention to deep subtrees that define extension contracts, registration points, or multi-file execution paths
-- in Dograh, common examples include telephony, workflow execution, generated SDK surfaces, and other service subtrees that span many files
+- in ZuriFlow, common examples include telephony, workflow execution, generated SDK surfaces, and other service subtrees that span many files
 
 Ask:
 

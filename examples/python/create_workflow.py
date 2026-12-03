@@ -4,7 +4,7 @@ Requirements:
     pip install -r requirements.txt
 
 Environment variables (loaded from `.env` in this directory):
-    DOGRAH_API_ENDPOINT  - Dograh API base URL (e.g. http://localhost:8000)
+    DOGRAH_API_ENDPOINT  - ZuriFlow API base URL (e.g. http://localhost:8000)
     DOGRAH_API_TOKEN     - API token sent as X-API-Key
 
 Run:
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from dograh_sdk import DograhClient
+from dograh_sdk import ZuriFlowClient
 from dograh_sdk._generated_models import CreateWorkflowRequest
 
 load_dotenv(Path(__file__).parent / ".env")
@@ -27,7 +27,7 @@ load_dotenv(Path(__file__).parent / ".env")
 WORKFLOW_NAME = "My SDK-created agent"
 
 # A minimal starter agent with a single `startCall` node that greets the user.
-# Open the new agent in the Dograh UI to extend it, or edit this dict and
+# Open the new agent in the ZuriFlow UI to extend it, or edit this dict and
 # re-run to tweak the starting definition.
 WORKFLOW_DEFINITION: dict = {
     "nodes": [
@@ -76,7 +76,7 @@ def main() -> int:
         print("DOGRAH_API_TOKEN is required", file=sys.stderr)
         return 1
 
-    with DograhClient(base_url=api_endpoint, api_key=api_token) as client:
+    with ZuriFlowClient(base_url=api_endpoint, api_key=api_token) as client:
         workflow = client.create_workflow(
             body=CreateWorkflowRequest(
                 name=WORKFLOW_NAME,

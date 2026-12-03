@@ -30,7 +30,7 @@ trap cleanup EXIT
 
 echo -e "${BLUE}"
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║                    Dograh Local Setup                        ║"
+echo "║                    ZuriFlow Local Setup                        ║"
 echo "║       Local docker deployment, optional TURN server          ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
@@ -153,7 +153,7 @@ OSS_JWT_SECRET=$(openssl rand -hex 32)
 POSTGRES_PASSWORD=$(openssl rand -hex 32)
 
 cat > .env << ENV_EOF
-# Container registry for Dograh images
+# Container registry for ZuriFlow images
 REGISTRY=$REGISTRY
 
 # JWT secret for OSS authentication
@@ -196,11 +196,11 @@ if [[ "${ENABLE_COTURN:-false}" == "true" ]]; then
 fi
 echo ""
 if [[ "${ENABLE_COTURN:-false}" == "true" ]]; then
-    echo -e "${YELLOW}To start Dograh with TURN, run:${NC}"
+    echo -e "${YELLOW}To start ZuriFlow with TURN, run:${NC}"
     echo ""
     echo -e "  ${BLUE}docker compose --profile local-turn up --pull always${NC}"
 else
-    echo -e "${YELLOW}To start Dograh, run:${NC}"
+    echo -e "${YELLOW}To start ZuriFlow, run:${NC}"
     echo ""
     echo -e "  ${BLUE}docker compose up --pull always${NC}"
 fi

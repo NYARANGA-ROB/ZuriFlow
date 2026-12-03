@@ -10,14 +10,14 @@ spec:
   groups:
     - name: dograh-voice.rules
       rules:
-        - alert: DograhApiDown
+        - alert: ZuriFlowApiDown
           expr: up{job=~".*{{ include "dograh.fullname" . }}-api.*"} == 0
           for: 2m
           labels:
             severity: critical
           annotations:
-            summary: Dograh API pods are down
-        - alert: DograhHighErrorRate
+            summary: ZuriFlow API pods are down
+        - alert: ZuriFlowHighErrorRate
           expr: |
             sum(rate(http_requests_total{job=~".*{{ include "dograh.fullname" . }}-api.*",status=~"5.."}[5m]))
             /
@@ -26,12 +26,12 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: Dograh API 5xx rate above 5%
-        - alert: DograhWorkerNotReady
+            summary: ZuriFlow API 5xx rate above 5%
+        - alert: ZuriFlowWorkerNotReady
           expr: kube_deployment_status_replicas_available{deployment=~"{{ include "dograh.fullname" . }}-worker"} == 0
           for: 3m
           labels:
             severity: critical
           annotations:
-            summary: No Dograh worker pods available
+            summary: No ZuriFlow worker pods available
 {{- end }}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Export Dograh and dependency images for air-gapped transfer.
+# Export ZuriFlow and dependency images for air-gapped transfer.
 set -euo pipefail
 
 OUTPUT="${1:-dograh-images.tar}"

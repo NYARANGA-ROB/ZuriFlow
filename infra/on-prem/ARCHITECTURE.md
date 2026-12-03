@@ -1,4 +1,4 @@
-# Dograh Enterprise On-Prem Deployment Architecture
+# ZuriFlow Enterprise On-Prem Deployment Architecture
 
 Air-gapped, Kubernetes-native deployment for regulated environments. All inference, storage, and observability run inside the customer network with no mandatory outbound internet access.
 
@@ -54,7 +54,7 @@ Air-gapped, Kubernetes-native deployment for regulated environments. All inferen
 
 ### Inference routing
 
-Dograh API/worker pods read `LOCAL_INFERENCE_ROUTES` (JSON) from ConfigMap. Default on-prem endpoints:
+ZuriFlow API/worker pods read `LOCAL_INFERENCE_ROUTES` (JSON) from ConfigMap. Default on-prem endpoints:
 
 | Service | In-cluster DNS | Provider in UI |
 |---------|----------------|----------------|

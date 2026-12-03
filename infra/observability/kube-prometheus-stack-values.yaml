@@ -1,4 +1,4 @@
-# kube-prometheus-stack values for Dograh voice platform monitoring.
+# kube-prometheus-stack values for ZuriFlow voice platform monitoring.
 # Install:
 #   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 #   helm upgrade --install prometheus prometheus-community/kube-prometheus-stack \
@@ -46,7 +46,7 @@ nodeExporter:
 defaultRules:
   create: true
 
-# Dograh ServiceMonitor in the app namespace is picked up via label release=prometheus
+# ZuriFlow ServiceMonitor in the app namespace is picked up via label release=prometheus
 # or set serviceMonitorSelectorNilUsesHelmValues: false above.
 
 additionalPrometheusRulesMap:
@@ -54,7 +54,7 @@ additionalPrometheusRulesMap:
     groups:
       - name: dograh.slo
         rules:
-          - alert: DograhWebSocketLatencyHigh
+          - alert: ZuriFlowWebSocketLatencyHigh
             expr: histogram_quantile(0.95, sum(rate(realtime_voice_response_latency_seconds_bucket[5m])) by (le)) > 2
             for: 10m
             labels:

@@ -19,7 +19,7 @@ from ._validation import validate_node_data
 
 if TYPE_CHECKING:
     from ._generated_models import NodeSpec
-    from .client import DograhClient
+    from .client import ZuriFlowClient
     from .typed._base import TypedNode
 
 
@@ -59,7 +59,7 @@ class Workflow:
         payload = wf.to_json()
     """
 
-    def __init__(self, *, client: DograhClient, name: str = "", description: str = ""):
+    def __init__(self, *, client: ZuriFlowClient, name: str = "", description: str = ""):
         self._client = client
         self.name = name
         self.description = description
@@ -195,7 +195,7 @@ class Workflow:
         cls,
         data: dict[str, Any],
         *,
-        client: DograhClient,
+        client: ZuriFlowClient,
         name: str = "",
     ) -> Workflow:
         """Rebuild a Workflow from a stored `workflow_json` payload.

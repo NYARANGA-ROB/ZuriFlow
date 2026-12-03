@@ -56,7 +56,7 @@ from api.services.workflow.node_specs.model_spec import (
         },
         "tuner_enabled": {
             "display_name": "Enabled",
-            "description": "When false, Dograh skips exporting this call to Tuner.",
+            "description": "When false, ZuriFlow skips exporting this call to Tuner.",
         },
         "tuner_agent_id": {
             "display_name": "Tuner Agent ID",
@@ -81,7 +81,7 @@ class TunerNodeData(BaseNodeData):
         default=True,
         ui_type=PropertyType.boolean,
         display_name="Enabled",
-        description="When false, Dograh skips exporting this call to Tuner.",
+        description="When false, ZuriFlow skips exporting this call to Tuner.",
     )
     tuner_agent_id: str | None = spec_field(
         default=None,

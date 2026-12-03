@@ -1,7 +1,7 @@
 # @dograh/sdk
 
-Typed builder for Dograh voice-AI workflows. Fetches the node-spec catalog from
-the Dograh backend at session start, validates every call against it at the
+Typed builder for ZuriFlow voice-AI workflows. Fetches the node-spec catalog from
+the ZuriFlow backend at session start, validates every call against it at the
 call site, and produces wire-format JSON that round-trips through the Python
 `ReactFlowDTO`.
 
@@ -27,9 +27,9 @@ entry:
 ## Usage
 
 ```ts
-import { DograhClient, Workflow } from "@dograh/sdk";
+import { ZuriFlowClient, Workflow } from "@dograh/sdk";
 
-const client = new DograhClient({
+const client = new ZuriFlowClient({
   baseUrl: "http://localhost:8000",
   apiKey: process.env.DOGRAH_API_KEY,
 });

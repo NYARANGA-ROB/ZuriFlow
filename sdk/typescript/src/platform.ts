@@ -1,4 +1,4 @@
-/** Hand-written SDK client for the Dograh public API platform. */
+/** Hand-written SDK client for the ZuriFlow public API platform. */
 
 import { ApiError } from "./errors.js";
 

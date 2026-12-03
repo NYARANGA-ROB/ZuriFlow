@@ -1,4 +1,4 @@
-# Deny-by-default network segmentation for on-prem Dograh.
+# Deny-by-default network segmentation for on-prem ZuriFlow.
 # Apply after core workloads are running.
 ---
 apiVersion: networking.k8s.io/v1

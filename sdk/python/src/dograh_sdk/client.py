@@ -1,4 +1,4 @@
-"""HTTP client for the Dograh REST API.
+"""HTTP client for the ZuriFlow REST API.
 
 
 Most endpoint methods come from `_GeneratedClient` (auto-generated from
@@ -28,7 +28,7 @@ from ._generated_models import (
 from .errors import ApiError, SpecMismatchError
 from .workflow import Workflow
 
-class DograhClient(_GeneratedClient):
+class ZuriFlowClient(_GeneratedClient):
     """Sync HTTP client. Suitable for scripts, pytest, and the LLM SDK
     exec sandbox.
 
@@ -69,7 +69,7 @@ class DograhClient(_GeneratedClient):
     def close(self) -> None:
         self._http.close()
 
-    def __enter__(self) -> DograhClient:
+    def __enter__(self) -> ZuriFlowClient:
         return self
 
     def __exit__(self, *args: Any) -> None:

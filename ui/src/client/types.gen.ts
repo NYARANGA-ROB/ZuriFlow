@@ -494,7 +494,7 @@ export type ByokPipelineAiModelConfiguration = {
         provider: 'azure';
     } & AzureLlmService) | ({
         provider: 'dograh';
-    } & DograhLlmService) | ({
+    } & ZuriFlowLlmService) | ({
         provider: 'aws_bedrock';
     } & AwsBedrockLlmConfiguration) | ({
         provider: 'speaches';
@@ -522,7 +522,7 @@ export type ByokPipelineAiModelConfiguration = {
         provider: 'inworld';
     } & InworldTtsConfiguration) | ({
         provider: 'dograh';
-    } & DograhTtsService) | ({
+    } & ZuriFlowTtsService) | ({
         provider: 'sarvam';
     } & SarvamTtsConfiguration) | ({
         provider: 'camb';
@@ -550,7 +550,7 @@ export type ByokPipelineAiModelConfiguration = {
         provider: 'google';
     } & GoogleSttConfiguration) | ({
         provider: 'dograh';
-    } & DograhSttService) | ({
+    } & ZuriFlowSttService) | ({
         provider: 'speechmatics';
     } & SpeechmaticsSttConfiguration) | ({
         provider: 'sarvam';
@@ -578,7 +578,7 @@ export type ByokPipelineAiModelConfiguration = {
         provider: 'azure';
     } & AzureOpenAiEmbeddingsConfiguration) | ({
         provider: 'dograh';
-    } & DograhEmbeddingsConfiguration) | null;
+    } & ZuriFlowEmbeddingsConfiguration) | null;
 };
 
 /**
@@ -618,7 +618,7 @@ export type ByokRealtimeAiModelConfiguration = {
         provider: 'azure';
     } & AzureLlmService) | ({
         provider: 'dograh';
-    } & DograhLlmService) | ({
+    } & ZuriFlowLlmService) | ({
         provider: 'aws_bedrock';
     } & AwsBedrockLlmConfiguration) | ({
         provider: 'speaches';
@@ -640,7 +640,7 @@ export type ByokRealtimeAiModelConfiguration = {
         provider: 'azure';
     } & AzureOpenAiEmbeddingsConfiguration) | ({
         provider: 'dograh';
-    } & DograhEmbeddingsConfiguration) | null;
+    } & ZuriFlowEmbeddingsConfiguration) | null;
 };
 
 /**
@@ -1657,7 +1657,7 @@ export type CurrentUsageResponse = {
      */
     period_end: string;
     /**
-     * Used Dograh Tokens
+     * Used ZuriFlow Tokens
      */
     used_dograh_tokens: number;
     /**
@@ -1731,7 +1731,7 @@ export type DailyUsageBreakdownResponse = {
      */
     total_cost_usd?: number | null;
     /**
-     * Total Dograh Tokens
+     * Total ZuriFlow Tokens
      */
     total_dograh_tokens: number;
     /**
@@ -1757,7 +1757,7 @@ export type DailyUsageItem = {
      */
     cost_usd?: number | null;
     /**
-     * Dograh Tokens
+     * ZuriFlow Tokens
      */
     dograh_tokens: number;
     /**
@@ -2057,9 +2057,9 @@ export type DocumentUploadResponseSchema = {
 };
 
 /**
- * Dograh
+ * ZuriFlow
  */
-export type DograhEmbeddingsConfiguration = {
+export type ZuriFlowEmbeddingsConfiguration = {
     /**
      * Provider
      */
@@ -2071,15 +2071,15 @@ export type DograhEmbeddingsConfiguration = {
     /**
      * Model
      *
-     * Dograh-managed embedding model.
+     * ZuriFlow-managed embedding model.
      */
     model?: string;
 };
 
 /**
- * Dograh
+ * ZuriFlow
  */
-export type DograhLlmService = {
+export type ZuriFlowLlmService = {
     /**
      * Provider
      */
@@ -2091,15 +2091,15 @@ export type DograhLlmService = {
     /**
      * Model
      *
-     * Dograh-hosted model tier.
+     * ZuriFlow-hosted model tier.
      */
     model?: string;
 };
 
 /**
- * DograhManagedAIModelConfiguration
+ * ZuriFlowManagedAIModelConfiguration
  */
-export type DograhManagedAiModelConfiguration = {
+export type ZuriFlowManagedAiModelConfiguration = {
     /**
      * Api Key
      */
@@ -2119,9 +2119,9 @@ export type DograhManagedAiModelConfiguration = {
 };
 
 /**
- * Dograh
+ * ZuriFlow
  */
-export type DograhSttService = {
+export type ZuriFlowSttService = {
     /**
      * Provider
      */
@@ -2133,7 +2133,7 @@ export type DograhSttService = {
     /**
      * Model
      *
-     * Dograh STT tier.
+     * ZuriFlow STT tier.
      */
     model?: string;
     /**
@@ -2145,9 +2145,9 @@ export type DograhSttService = {
 };
 
 /**
- * Dograh
+ * ZuriFlow
  */
-export type DograhTtsService = {
+export type ZuriFlowTtsService = {
     /**
      * Provider
      */
@@ -2159,7 +2159,7 @@ export type DograhTtsService = {
     /**
      * Model
      *
-     * Dograh TTS tier.
+     * ZuriFlow TTS tier.
      */
     model?: string;
     /**
@@ -2599,7 +2599,7 @@ export type GoogleTtsConfiguration = {
     /**
      * Model
      *
-     * Google Cloud low-latency TTS engine. Dograh maps this to Pipecat's streaming Google TTS service for Chirp 3 HD and Journey voices.
+     * Google Cloud low-latency TTS engine. ZuriFlow maps this to Pipecat's streaming Google TTS service for Chirp 3 HD and Journey voices.
      */
     model?: string;
     /**
@@ -2897,7 +2897,7 @@ export type HttpApiConfig = {
     /**
      * Preset Parameters
      *
-     * Parameters injected by Dograh from fixed values or workflow context templates.
+     * Parameters injected by ZuriFlow from fixed values or workflow context templates.
      */
     preset_parameters?: Array<PresetToolParameter> | null;
     /**
@@ -3962,7 +3962,7 @@ export type OrganizationAiModelConfigurationV2 = {
      * Mode
      */
     mode: 'dograh' | 'byok';
-    dograh?: DograhManagedAiModelConfiguration | null;
+    dograh?: ZuriFlowManagedAiModelConfiguration | null;
     byok?: ByokaiModelConfiguration | null;
 };
 
@@ -4236,7 +4236,7 @@ export type PlivoConfigurationResponse = {
 /**
  * PresetToolParameter
  *
- * A parameter injected by Dograh at runtime.
+ * A parameter injected by ZuriFlow at runtime.
  */
 export type PresetToolParameter = {
     /**
@@ -6083,7 +6083,7 @@ export type UsageHistoryResponse = {
      */
     runs: Array<WorkflowRunUsageResponse>;
     /**
-     * Total Dograh Tokens
+     * Total ZuriFlow Tokens
      */
     total_dograh_tokens: number;
     /**
@@ -6811,7 +6811,7 @@ export type WorkflowRunUsageResponse = {
      */
     created_at: string;
     /**
-     * Dograh Token Usage
+     * ZuriFlow Token Usage
      */
     dograh_token_usage: number;
     /**

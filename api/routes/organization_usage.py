@@ -357,7 +357,7 @@ async def create_mps_credit_purchase_url(
     ctx: BillingWriteContext,
     user: UserModel = Depends(get_user),
 ):
-    """Create a checkout URL for organizations using Dograh-managed MPS v2."""
+    """Create a checkout URL for organizations using ZuriFlow-managed MPS v2."""
     if DEPLOYMENT_MODE == "oss":
         raise HTTPException(
             status_code=404,

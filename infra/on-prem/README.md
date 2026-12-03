@@ -1,6 +1,6 @@
 # On-Prem Quick Start
 
-Enterprise offline deployment for Dograh. Read [ARCHITECTURE.md](./ARCHITECTURE.md) for the full design.
+Enterprise offline deployment for ZuriFlow. Read [ARCHITECTURE.md](./ARCHITECTURE.md) for the full design.
 
 ## Prerequisites
 

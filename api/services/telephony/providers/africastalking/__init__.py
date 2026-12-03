@@ -49,7 +49,7 @@ _UI_METADATA = ProviderUIMetadata(
             type="string-array",
             description=(
                 "E.164 numbers on your AT account. Configure the voice callback URL "
-                "in the Africa's Talking console to point at Dograh's inbound dispatcher."
+                "in the Africa's Talking console to point at ZuriFlow's inbound dispatcher."
             ),
         ),
     ],

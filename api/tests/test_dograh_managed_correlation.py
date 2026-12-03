@@ -3,9 +3,9 @@ import json
 import pytest
 from openai._types import NOT_GIVEN as OPENAI_NOT_GIVEN
 from pipecat.frames.frames import TTSStartedFrame
-from pipecat.services.dograh.llm import DograhLLMService
-from pipecat.services.dograh.stt import DograhSTTService
-from pipecat.services.dograh.tts import DograhTTSService
+from pipecat.services.dograh.llm import ZuriFlowLLMService
+from pipecat.services.dograh.stt import ZuriFlowSTTService
+from pipecat.services.dograh.tts import ZuriFlowTTSService
 from pipecat.services.openai.base_llm import OpenAILLMSettings
 from websockets.protocol import State
 
@@ -37,7 +37,7 @@ class _IterableFakeWebSocket(_FakeWebSocket):
 
 
 def test_dograh_llm_uses_explicit_mps_correlation_id():
-    service = DograhLLMService(
+    service = ZuriFlowLLMService(
         api_key="mps-secret",
         correlation_id="mps-corr-123",
         settings=OpenAILLMSettings(model="default"),
@@ -68,7 +68,7 @@ async def test_dograh_stt_config_uses_explicit_mps_correlation_id(monkeypatch):
         fake_connect,
     )
 
-    service = DograhSTTService(
+    service = ZuriFlowSTTService(
         api_key="mps-secret",
         correlation_id="mps-corr-123",
         sample_rate=16000,
@@ -94,7 +94,7 @@ async def test_dograh_tts_messages_use_explicit_mps_correlation_id(monkeypatch):
         fake_connect,
     )
 
-    service = DograhTTSService(
+    service = ZuriFlowTTSService(
         api_key="mps-secret",
         correlation_id="mps-corr-123",
         sample_rate=24000,
@@ -126,7 +126,7 @@ async def test_dograh_tts_messages_use_explicit_mps_correlation_id(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_dograh_tts_final_for_missing_context_is_ignored():
-    service = DograhTTSService(api_key="mps-secret")
+    service = ZuriFlowTTSService(api_key="mps-secret")
     service._websocket = _IterableFakeWebSocket(
         [{"type": "final", "context_id": "ctx-already-removed"}]
     )

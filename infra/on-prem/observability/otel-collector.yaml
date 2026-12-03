@@ -1,4 +1,4 @@
-# On-prem OpenTelemetry Collector — receives traces/metrics from Dograh API/worker.
+# On-prem OpenTelemetry Collector — receives traces/metrics from ZuriFlow API/worker.
 apiVersion: v1
 kind: ConfigMap
 metadata:

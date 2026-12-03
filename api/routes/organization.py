@@ -63,7 +63,7 @@ from api.services.configuration.masking import is_mask_of, mask_key, mask_user_c
 from api.services.configuration.registry import (
     DOGRAH_STT_LANGUAGES,
     REGISTRY,
-    DograhTTSService,
+    ZuriFlowTTSService,
     ServiceProviders,
     ServiceType,
 )
@@ -148,7 +148,7 @@ class TelephonyConfigWarningsResponse(BaseModel):
 
 @router.get("/context", response_model=OrganizationContextResponse)
 async def get_current_organization_context(user: UserModel = Depends(get_user)):
-    """Return organization-scoped configuration signals owned by Dograh."""
+    """Return organization-scoped configuration signals owned by ZuriFlow."""
     return await get_organization_context(user)
 
 
@@ -219,7 +219,7 @@ async def get_telephony_config_warnings(user: UserModel = Depends(get_user)):
 
 
 def _dograh_allows_custom_voice() -> bool:
-    extra = DograhTTSService.model_fields["voice"].json_schema_extra
+    extra = ZuriFlowTTSService.model_fields["voice"].json_schema_extra
     if isinstance(extra, dict):
         return bool(extra.get("allow_custom_input", False))
     return False

@@ -1,4 +1,4 @@
-"""Hand-written SDK client for the Dograh public API platform.
+"""Hand-written SDK client for the ZuriFlow public API platform.
 
 Generated SDK methods (``get_platform_info``, ``trigger_voice_call``, etc.) live in
 ``_generated_client.py`` after running ``scripts/generate_sdk.sh``. This module

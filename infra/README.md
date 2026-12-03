@@ -1,6 +1,6 @@
 # ZuriFlow Production Infrastructure
 
-Kubernetes deployment assets for the Dograh AI voice platform.
+Kubernetes deployment assets for the ZuriFlow AI voice platform.
 
 ## Layout
 

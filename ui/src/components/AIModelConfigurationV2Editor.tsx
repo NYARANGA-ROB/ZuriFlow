@@ -22,7 +22,7 @@ import { LANGUAGE_DISPLAY_NAMES } from "@/constants/languages";
 
 type ModelMode = "realtime" | "dograh" | "byok";
 
-interface DograhDefaults {
+interface ZuriFlowDefaults {
     voices: string[];
     allow_custom_input?: boolean;
     speeds: number[];
@@ -40,7 +40,7 @@ interface DograhDefaults {
 }
 
 export interface ModelConfigurationDefaultsV2 {
-    dograh: DograhDefaults;
+    dograh: ZuriFlowDefaults;
     byok: {
         pipeline: ServiceConfigurationDefaults;
         realtime: {
@@ -52,7 +52,7 @@ export interface ModelConfigurationDefaultsV2 {
     };
 }
 
-interface DograhFormState {
+interface ZuriFlowFormState {
     api_key: string;
     voice: string;
     speed: number;
@@ -83,7 +83,7 @@ function asRecord(value: unknown): Record<string, unknown> | null {
         : null;
 }
 
-function isDograhEffectiveConfig(config: Record<string, unknown> | null | undefined): boolean {
+function isZuriFlowEffectiveConfig(config: Record<string, unknown> | null | undefined): boolean {
     if (!config || config.is_realtime) return false;
     const llm = asRecord(config.llm);
     const tts = asRecord(config.tts);
@@ -162,7 +162,7 @@ function getByokInitialConfig(
         return matchesTab(byokConfiguration) ? byokConfiguration : emptyByokInitialConfig(wantRealtime);
     }
 
-    if (configuration?.mode === "dograh" || isDograhEffectiveConfig(effectiveConfiguration)) {
+    if (configuration?.mode === "dograh" || isZuriFlowEffectiveConfig(effectiveConfiguration)) {
         return emptyByokInitialConfig(wantRealtime);
     }
 
@@ -170,23 +170,23 @@ function getByokInitialConfig(
     return matchesTab(effective) ? (effective as Record<string, unknown>) : emptyByokInitialConfig(wantRealtime);
 }
 
-function buildDograhState(
+function buildZuriFlowState(
     defaults: ModelConfigurationDefaultsV2,
     configuration: Record<string, unknown> | null,
     effectiveConfiguration: Record<string, unknown> | null,
-): DograhFormState {
+): ZuriFlowFormState {
     const fallback = defaults.dograh.defaults;
-    const configuredDograh = configuration?.mode === "dograh" ? asRecord(configuration.dograh) : null;
-    if (configuredDograh) {
+    const configuredZuriFlow = configuration?.mode === "dograh" ? asRecord(configuration.dograh) : null;
+    if (configuredZuriFlow) {
         return {
-            api_key: String(configuredDograh.api_key || ""),
-            voice: String(configuredDograh.voice || fallback.voice),
-            speed: numberOrDefault(configuredDograh.speed, fallback.speed),
-            language: String(configuredDograh.language || fallback.language),
+            api_key: String(configuredZuriFlow.api_key || ""),
+            voice: String(configuredZuriFlow.voice || fallback.voice),
+            speed: numberOrDefault(configuredZuriFlow.speed, fallback.speed),
+            language: String(configuredZuriFlow.language || fallback.language),
         };
     }
 
-    if (isDograhEffectiveConfig(effectiveConfiguration)) {
+    if (isZuriFlowEffectiveConfig(effectiveConfiguration)) {
         const llm = asRecord(effectiveConfiguration?.llm);
         const tts = asRecord(effectiveConfiguration?.tts);
         const stt = asRecord(effectiveConfiguration?.stt);
@@ -214,7 +214,7 @@ function preferredMode(
     if (configuration?.mode === "byok") {
         return asRecord(configuration.byok)?.mode === "realtime" ? "realtime" : "byok";
     }
-    if (isDograhEffectiveConfig(effectiveConfiguration)) return "dograh";
+    if (isZuriFlowEffectiveConfig(effectiveConfiguration)) return "dograh";
     return Boolean(effectiveConfiguration?.is_realtime) ? "realtime" : "byok";
 }
 
@@ -270,7 +270,7 @@ export function AIModelConfigurationV2Editor({
 }: AIModelConfigurationV2EditorProps) {
     const defaultsForByok = useMemo(() => byokDefaults(defaults), [defaults]);
     const [mode, setMode] = useState<ModelMode>("dograh");
-    const [dograh, setDograh] = useState<DograhFormState>(() => ({
+    const [dograh, setZuriFlow] = useState<ZuriFlowFormState>(() => ({
         api_key: "",
         voice: defaults.dograh.defaults.voice,
         speed: defaults.dograh.defaults.speed,
@@ -278,7 +278,7 @@ export function AIModelConfigurationV2Editor({
     }));
     const [realtimeInitialConfig, setRealtimeInitialConfig] = useState<Record<string, unknown> | null>(null);
     const [pipelineInitialConfig, setPipelineInitialConfig] = useState<Record<string, unknown> | null>(null);
-    const [isSavingDograh, setIsSavingDograh] = useState(false);
+    const [isSavingZuriFlow, setIsSavingZuriFlow] = useState(false);
     const [isCustomVoice, setIsCustomVoice] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -289,15 +289,15 @@ export function AIModelConfigurationV2Editor({
         const rawConfiguration = asRecord(configuration);
         const rawEffectiveConfiguration = asRecord(effectiveConfiguration);
         setMode(preferredMode(rawConfiguration, rawEffectiveConfiguration));
-        const nextDograh = buildDograhState(defaults, rawConfiguration, rawEffectiveConfiguration);
-        setDograh(nextDograh);
-        setIsCustomVoice(allowCustomVoice && !defaults.dograh.voices.includes(nextDograh.voice));
+        const nextZuriFlow = buildZuriFlowState(defaults, rawConfiguration, rawEffectiveConfiguration);
+        setZuriFlow(nextZuriFlow);
+        setIsCustomVoice(allowCustomVoice && !defaults.dograh.voices.includes(nextZuriFlow.voice));
         setRealtimeInitialConfig(getByokInitialConfig(rawConfiguration, rawEffectiveConfiguration, true));
         setPipelineInitialConfig(getByokInitialConfig(rawConfiguration, rawEffectiveConfiguration, false));
     }, [configuration, defaults, effectiveConfiguration, allowCustomVoice]);
 
-    const saveDograhConfiguration = async () => {
-        setIsSavingDograh(true);
+    const saveZuriFlowConfiguration = async () => {
+        setIsSavingZuriFlow(true);
         setError(null);
         try {
             if (
@@ -322,7 +322,7 @@ export function AIModelConfigurationV2Editor({
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to save configuration");
         } finally {
-            setIsSavingDograh(false);
+            setIsSavingZuriFlow(false);
         }
     };
 
@@ -397,10 +397,10 @@ export function AIModelConfigurationV2Editor({
                                         <Input
                                             placeholder="Enter voice"
                                             value={dograh.voice}
-                                            onChange={(event) => setDograh({ ...dograh, voice: event.target.value })}
+                                            onChange={(event) => setZuriFlow({ ...dograh, voice: event.target.value })}
                                         />
                                     ) : (
-                                        <Select value={dograh.voice} onValueChange={(voice) => setDograh({ ...dograh, voice })}>
+                                        <Select value={dograh.voice} onValueChange={(voice) => setZuriFlow({ ...dograh, voice })}>
                                             <SelectTrigger className="w-full">
                                                 <SelectValue placeholder="Select voice" />
                                             </SelectTrigger>
@@ -422,7 +422,7 @@ export function AIModelConfigurationV2Editor({
                                                     const custom = checked as boolean;
                                                     setIsCustomVoice(custom);
                                                     if (!custom) {
-                                                        setDograh({ ...dograh, voice: defaults.dograh.defaults.voice });
+                                                        setZuriFlow({ ...dograh, voice: defaults.dograh.defaults.voice });
                                                     }
                                                 }}
                                             />
@@ -444,7 +444,7 @@ export function AIModelConfigurationV2Editor({
                                         value={dograh.speed}
                                         onChange={(event) => {
                                             const speed = event.currentTarget.valueAsNumber;
-                                            setDograh({
+                                            setZuriFlow({
                                                 ...dograh,
                                                 speed: Number.isFinite(speed) ? speed : defaults.dograh.defaults.speed,
                                             });
@@ -454,7 +454,7 @@ export function AIModelConfigurationV2Editor({
 
                                 <div className="space-y-2 sm:col-span-2">
                                     <Label>Language</Label>
-                                    <Select value={dograh.language} onValueChange={(language) => setDograh({ ...dograh, language })}>
+                                    <Select value={dograh.language} onValueChange={(language) => setZuriFlow({ ...dograh, language })}>
                                         <SelectTrigger className="w-full">
                                             <SelectValue placeholder="Select language" />
                                         </SelectTrigger>
@@ -476,16 +476,16 @@ export function AIModelConfigurationV2Editor({
                                             id="dograh-api-key"
                                             className="pl-9"
                                             value={dograh.api_key}
-                                            onChange={(event) => setDograh({ ...dograh, api_key: event.target.value })}
+                                            onChange={(event) => setZuriFlow({ ...dograh, api_key: event.target.value })}
                                             placeholder="Enter API key"
                                         />
                                     </div>
                                 </div>
                             </div>
 
-                            <Button type="button" className="mt-6 w-full" onClick={saveDograhConfiguration} disabled={isSavingDograh}>
+                            <Button type="button" className="mt-6 w-full" onClick={saveZuriFlowConfiguration} disabled={isSavingZuriFlow}>
                                 <Save className="mr-2 h-4 w-4" />
-                                {isSavingDograh ? "Saving..." : submitLabel}
+                                {isSavingZuriFlow ? "Saving..." : submitLabel}
                             </Button>
                         </CardContent>
                     </Card>

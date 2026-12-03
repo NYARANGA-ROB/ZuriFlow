@@ -1,4 +1,4 @@
-"""Load testing framework for the Dograh realtime voice WebSocket system."""
+"""Load testing framework for the ZuriFlow realtime voice WebSocket system."""
 
 from scripts.load_test.realtime_voice.benchmark import LatencyBenchmark
 from scripts.load_test.realtime_voice.caller import ConcurrentCallerPool

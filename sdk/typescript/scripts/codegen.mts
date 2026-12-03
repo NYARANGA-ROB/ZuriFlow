@@ -126,7 +126,7 @@ function renderSpecFile(spec: NodeSpec): string {
 
     const header = `// GENERATED — do not edit by hand.
 //
-// Regenerate with \`npm run codegen\` against the target Dograh backend.
+// Regenerate with \`npm run codegen\` against the target ZuriFlow backend.
 // Source of truth: the backend's model-backed node-spec catalog served
 // from \`/api/v1/node-types\`.
 `;

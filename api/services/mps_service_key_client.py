@@ -566,7 +566,7 @@ class MPSServiceKeyClient:
         metadata: Optional[dict] = None,
         max_attempts: int = 3,
     ) -> dict:
-        """Report hosted Dograh platform usage for a completed workflow run."""
+        """Report hosted ZuriFlow platform usage for a completed workflow run."""
         if DEPLOYMENT_MODE == "oss":
             raise ValueError("OSS deployments must not report platform usage to MPS")
         if not correlation_id and duration_seconds is None:
@@ -697,7 +697,7 @@ class MPSServiceKeyClient:
         created_by: Optional[str] = None,
     ) -> bool:
         """
-        Synchronously validate a Dograh service key by checking usage via MPS.
+        Synchronously validate a ZuriFlow service key by checking usage via MPS.
 
         Returns True if the key is valid, False otherwise.
         """
@@ -712,7 +712,7 @@ class MPSServiceKeyClient:
                 )
                 return response.status_code == 200
         except Exception:
-            logger.warning("Failed to validate Dograh service key via MPS")
+            logger.warning("Failed to validate ZuriFlow service key via MPS")
             return False
 
     async def get_voices(
